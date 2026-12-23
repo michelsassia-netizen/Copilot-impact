@@ -204,7 +204,6 @@ export default function App() {
     content = (
       <HomeScreen
         onStart={() => startMatch('standard')}
-        onPlayAll={() => startMatch('all')}
         onAbout={handleAbout}
         user={user}
         isGuest={isGuest}

@@ -8,7 +8,7 @@ import { UserChip } from './UserChip.jsx';
 import { LangSwitcher } from './LangSwitcher.jsx';
 import { useT } from '../lib/i18n.jsx';
 
-export function HomeScreen({ onStart, onPlayAll, onAbout, user, isGuest, onSignIn, onSignOut, heroSrc }) {
+export function HomeScreen({ onStart, onAbout, user, isGuest, onSignIn, onSignOut, heroSrc }) {
   const t = useT();
   return (
     <div className="app surface-light fade-in">
@@ -60,10 +60,6 @@ export function HomeScreen({ onStart, onPlayAll, onAbout, user, isGuest, onSignI
           <button className="cta cta-primary with-ripple" onClick={onStart} type="button">
             <span>{t('home.play')}</span>
             <span className="cta-arrow" aria-hidden="true">▶</span>
-          </button>
-          <button className="cta cta-play-all with-ripple" onClick={onPlayAll} type="button">
-            <span>{t('home.play_all')}</span>
-            <span className="cta-book" aria-hidden="true">∞</span>
           </button>
           <button className="cta cta-secondary with-ripple" onClick={onAbout} type="button">
             <span>{t('home.learn')}</span>
