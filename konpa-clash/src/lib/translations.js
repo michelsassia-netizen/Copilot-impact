@@ -17,6 +17,7 @@ export const TRANSLATIONS = {
 
     // Home
     'home.play': 'Jwe kounye a',
+    'home.play_all': 'Jwe Tout (202)',
     'home.learn': 'Aprann plis',
     'home.menu': 'Meni',
     'home.flag_label': 'Ayiti',
@@ -184,6 +185,7 @@ export const TRANSLATIONS = {
     'nav.profil': 'Profil',
 
     'home.play': 'Jouer maintenant',
+    'home.play_all': 'Tout jouer (202)',
     'home.learn': 'En savoir plus',
     'home.menu': 'Menu',
     'home.flag_label': 'Haïti',
@@ -336,6 +338,7 @@ export const TRANSLATIONS = {
     'nav.profil': 'Profile',
 
     'home.play': 'Play now',
+    'home.play_all': 'Play All (202)',
     'home.learn': 'Learn more',
     'home.menu': 'Menu',
     'home.flag_label': 'Haiti',

@@ -1696,10 +1696,13 @@ function shuffle(arr) {
 // language. Avoids back-to-back repeats; reshuffles each full pass.
 export function buildMatchQuestions(count = 10, lang = 'kw') {
   const pool = shuffle(VERIFIED_QUESTIONS);
+  // Clamp to the pool size — "Play all" passes a large number; cap at the
+  // number of unique questions so each one appears exactly once.
+  const target = Math.min(count, pool.length);
   const out = [];
   let lastId = null;
   let idx = 0;
-  while (out.length < count) {
+  while (out.length < target) {
     let candidate = pool[idx % pool.length];
     if (candidate.id === lastId) {
       candidate = pool[(idx + 1) % pool.length];

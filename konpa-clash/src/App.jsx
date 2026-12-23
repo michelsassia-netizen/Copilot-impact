@@ -24,12 +24,15 @@ const MATCH_LEN = 10;
 const CORRECT_PWEN = 100;
 const GUEST_KEY = 'konpa_clash_guest';
 
-function newMatch(lang) {
-  const qs = buildMatchQuestions(MATCH_LEN, lang);
+function newMatch(lang, mode = 'standard') {
+  // mode: 'standard' = 10 questions, 'all' = every question in the pool
+  const len = mode === 'all' ? 999 : MATCH_LEN; // buildMatchQuestions clamps to pool size
+  const qs = buildMatchQuestions(len, lang);
   return {
     questions: qs,
+    mode,
     opponent: pickOpponent(),
-    opponentScore: rollOpponentScore(MATCH_LEN),
+    opponentScore: rollOpponentScore(qs.length),
     index: 0,
     results: [],
     lastOutcome: null,
@@ -51,8 +54,8 @@ export default function App() {
   const [match, setMatch] = useState(null);
   const [statsRefresh, setStatsRefresh] = useState(0);
 
-  const startMatch = useCallback(() => {
-    setMatch(newMatch(lang));
+  const startMatch = useCallback((mode = 'standard') => {
+    setMatch(newMatch(lang, mode));
     setTab('home');
     setPhase('question');
   }, [lang]);
@@ -200,7 +203,8 @@ export default function App() {
   if (tab === 'home') {
     content = (
       <HomeScreen
-        onStart={startMatch}
+        onStart={() => startMatch('standard')}
+        onPlayAll={() => startMatch('all')}
         onAbout={handleAbout}
         user={user}
         isGuest={isGuest}

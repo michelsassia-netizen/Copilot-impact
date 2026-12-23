@@ -2394,3 +2394,17 @@ a:focus-visible {
   color: var(--muted);
   font-size: 11px;
 }
+
+/* "Play all" CTA — same shape as primary but wine outlined */
+.cta-play-all {
+  background: transparent;
+  color: var(--red);
+  border: 2px solid var(--red);
+  font-family: var(--font-label);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.cta-play-all:hover,
+.cta-play-all:focus-visible {
+  background: rgba(125, 32, 48, 0.08);
+}
