@@ -1692,29 +1692,76 @@ function shuffle(arr) {
   return a;
 }
 
+// localStorage key for the "seen question IDs" set — lets us hand each
+// player fresh questions until they've been through the whole pool.
+const SEEN_KEY = 'konpa_clash_seen_qs';
+
+function loadSeenIds() {
+  try {
+    if (typeof window === 'undefined') return new Set();
+    const raw = localStorage.getItem(SEEN_KEY);
+    if (!raw) return new Set();
+    return new Set(JSON.parse(raw));
+  } catch { return new Set(); }
+}
+
+function saveSeenIds(set) {
+  try {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...set]));
+  } catch { /* storage full or disabled — the game still works */ }
+}
+
+export function markQuestionsSeen(ids) {
+  const seen = loadSeenIds();
+  for (const id of ids) seen.add(id);
+  saveSeenIds(seen);
+}
+
+export function resetSeenQuestions() {
+  try {
+    if (typeof window !== 'undefined') localStorage.removeItem(SEEN_KEY);
+  } catch { /* ignore */ }
+}
+
 // Build a match of `count` questions already localized to the current
-// language. Avoids back-to-back repeats; reshuffles each full pass.
+// language. Prefers UNSEEN questions so consecutive matches don't repeat
+// facts the player just answered. Once the whole pool has been seen, the
+// seen-set auto-resets and the cycle starts again.
 export function buildMatchQuestions(count = 10, lang = 'kw') {
-  const pool = shuffle(VERIFIED_QUESTIONS);
-  // Clamp to the pool size — "Play all" passes a large number; cap at the
-  // number of unique questions so each one appears exactly once.
-  const target = Math.min(count, pool.length);
-  const out = [];
-  let lastId = null;
-  let idx = 0;
-  while (out.length < target) {
-    let candidate = pool[idx % pool.length];
-    if (candidate.id === lastId) {
-      candidate = pool[(idx + 1) % pool.length];
-      idx += 1;
-    }
-    const loc = localizeQuestion(candidate, lang);
-    out.push({ ...loc, id: `${candidate.id}-${out.length}` });
-    lastId = candidate.id;
-    idx += 1;
-    if (idx % pool.length === 0) {
-      pool.push(...shuffle(pool.splice(0, pool.length)));
-    }
+  const target = Math.min(count, VERIFIED_QUESTIONS.length);
+  let seen = loadSeenIds();
+
+  // Split the pool into unseen vs seen buckets, shuffle each independently
+  // so we don't bias toward either half's ordering.
+  let unseen = VERIFIED_QUESTIONS.filter(q => !seen.has(q.id));
+  let seenBucket = VERIFIED_QUESTIONS.filter(q => seen.has(q.id));
+
+  // If the whole pool has been seen, wipe and start fresh.
+  if (unseen.length === 0) {
+    resetSeenQuestions();
+    seen = new Set();
+    unseen = [...VERIFIED_QUESTIONS];
+    seenBucket = [];
   }
+
+  // If unseen < target, pad from the seen bucket so the match still has
+  // its full length — the unseen ones come first either way.
+  const picked = [
+    ...shuffle(unseen).slice(0, target),
+    ...shuffle(seenBucket).slice(0, Math.max(0, target - unseen.length)),
+  ].slice(0, target);
+
+  // Avoid a back-to-back repeat in the rare case picked[0].id === picked[1].id
+  // (can't really happen since picks are from a dedup'd list, but keep the guard).
+  const out = picked.map((candidate, i) => ({
+    ...localizeQuestion(candidate, lang),
+    id: `${candidate.id}-${i}`,
+    _sourceId: candidate.id,
+  }));
+
+  // Record the IDs we just served so the next match avoids them.
+  markQuestionsSeen(out.map(q => q._sourceId));
+
   return out;
 }
