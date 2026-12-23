@@ -1,25 +1,28 @@
-// Bottom tab bar — AKÈY · LIDÈ · BOUTIK · PROFIL
-// LIDÈ (Phase 4) and BOUTIK (Phase 6b) show placeholder screens for now.
+import { useT } from '../lib/i18n.jsx';
 
-const TABS = [
-  { key: 'home',    label: 'Akèy',   icon: '🏠' },
-  { key: 'lide',    label: 'Lidè',   icon: '🏆' },
-  { key: 'boutik',  label: 'Boutik', icon: '🛍️' },
-  { key: 'profil',  label: 'Profil', icon: '👤' },
-];
+const TAB_KEYS = {
+  home: 'nav.akey',
+  lide: 'nav.lide',
+  boutik: 'nav.boutik',
+  profil: 'nav.profil',
+};
+
+const ICONS = { home: '🏠', lide: '🏆', boutik: '🛍️', profil: '👤' };
 
 export function TabBar({ active, onChange }) {
+  const t = useT();
+  const tabs = ['home', 'lide', 'boutik', 'profil'];
   return (
-    <nav className="tabbar" role="navigation" aria-label="Navigasyon prensipal">
-      {TABS.map((t) => (
+    <nav className="tabbar" role="navigation" aria-label="Main navigation">
+      {tabs.map((key) => (
         <button
-          key={t.key}
-          className={`tab${active === t.key ? ' active' : ''}`}
-          onClick={() => onChange(t.key)}
+          key={key}
+          className={`tab${active === key ? ' active' : ''}`}
+          onClick={() => onChange(key)}
           type="button"
         >
-          <span className="tab-icon" aria-hidden="true">{t.icon}</span>
-          <span className="tab-label">{t.label}</span>
+          <span className="tab-icon" aria-hidden="true">{ICONS[key]}</span>
+          <span className="tab-label">{t(TAB_KEYS[key])}</span>
         </button>
       ))}
     </nav>

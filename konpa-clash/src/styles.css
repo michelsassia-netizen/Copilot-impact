@@ -2294,3 +2294,43 @@ a:focus-visible {
 }
 .lide-empty p { margin-bottom: 4px; }
 .lide-empty-sub { opacity: 0.8; font-size: 12px; }
+
+/* Language switcher chip */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(10, 14, 31, 0.06);
+  border: 1px solid rgba(160, 124, 59, 0.3);
+}
+.lang-chip {
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted-cream);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: transparent;
+  transition: color 0.15s, background 0.15s;
+}
+.lang-chip.active {
+  color: var(--gold-hi);
+  background: linear-gradient(180deg, #11162d, var(--navy));
+  box-shadow: 0 1px 0 rgba(160, 124, 59, 0.3) inset;
+}
+.lang-chip:not(.active):hover {
+  color: var(--navy);
+}
+.lang-switch.compact .lang-chip { padding: 3px 6px; font-size: 9px; letter-spacing: 1px; }
+
+/* Home top row needs to accommodate 3 items (flag + lang + menu/chip) */
+.home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}

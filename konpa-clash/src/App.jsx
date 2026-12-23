@@ -5,6 +5,7 @@
 
 import { useState, useCallback } from 'react';
 import { useAuth } from './hooks/useAuth.js';
+import { useT } from './lib/i18n.jsx';
 import { buildMatchQuestions } from './data/questions.js';
 import { pickOpponent, rollOpponentScore } from './data/opponents.js';
 import { completeMatch } from './lib/game.js';
@@ -38,6 +39,7 @@ function newMatch() {
 }
 
 export default function App() {
+  const t = useT();
   const { session, user, loading, enabled: supabaseEnabled, signOut } = useAuth();
   const [guestMode, setGuestMode] = useState(
     () => typeof window !== 'undefined' && localStorage.getItem(GUEST_KEY) === '1'
@@ -123,12 +125,8 @@ export default function App() {
   }, [signOut, handleReplay]);
 
   const handleAbout = useCallback(() => {
-    alert(
-      'Konpa Clash\n\n' +
-      "Yon jwèt trivia mizik ayisyen. 10 kesyon nan Kreyòl kont yon lòt jwè.\n\n" +
-      "Ou monte klasman lè ou bat lòt moun. Konpa dirèk te kreye an 1955 pa Nemours Jean-Baptiste."
-    );
-  }, []);
+    alert(`${t('about.title')}\n\n${t('about.body')}`);
+  }, [t]);
 
   if (loading) {
     return (
@@ -218,9 +216,9 @@ export default function App() {
     content = (
       <ComingSoonScreen
         icon="🛍️"
-        title="BOUTIK"
+        title={t('nav.boutik').toUpperCase()}
         phase="Phase 6b"
-        blurb="Pouwa (50-50, Sote Kesyon, Tan Siplemantè, Double Pwen), packs, ak aparans."
+        blurbKey="coming.boutik_blurb"
       />
     );
   } else if (tab === 'profil') {

@@ -1,23 +1,25 @@
-// Screen A — Home / Splash (cream). Polished: richer wordmark, premium
-// album-cover frame around the couple slot with inner gold hairline +
-// corner fleurons; everything fades in on mount.
+// Screen A — Home / Splash (cream). Trilingual chrome via useT().
 
 import { TanbouRays } from './TanbouRays.jsx';
 import { BottomWave } from './BottomWave.jsx';
 import { SponsorBand } from './SponsorBand.jsx';
 import { GuestBanner } from './GuestBanner.jsx';
 import { UserChip } from './UserChip.jsx';
+import { LangSwitcher } from './LangSwitcher.jsx';
+import { useT } from '../lib/i18n.jsx';
 
 export function HomeScreen({ onStart, onAbout, user, isGuest, onSignIn, onSignOut, heroSrc }) {
+  const t = useT();
   return (
     <div className="app surface-light fade-in">
       <div className="home">
         <div className="home-top">
-          <div className="flag-roundel" aria-label="Ayiti">🇭🇹</div>
+          <div className="flag-roundel" aria-label={t('home.flag_label')}>🇭🇹</div>
+          <LangSwitcher compact />
           {user ? (
             <UserChip user={user} onSignOut={onSignOut} />
           ) : (
-            <button className="home-menu" type="button" aria-label="Meni">☰</button>
+            <button className="home-menu" type="button" aria-label={t('home.menu')}>☰</button>
           )}
         </div>
 
@@ -26,18 +28,17 @@ export function HomeScreen({ onStart, onAbout, user, isGuest, onSignIn, onSignOu
         <div className="home-hero">
           <TanbouRays />
           <div className="wordmark">
-            <div className="wordmark-konpa">konpa</div>
+            <div className="wordmark-konpa">{t('brand.konpa')}</div>
             <div className="wordmark-clash-row">
               <span className="wordmark-clash-dash" aria-hidden="true" />
-              <span className="wordmark-clash">clash</span>
+              <span className="wordmark-clash">{t('brand.clash')}</span>
               <span className="wordmark-clash-dash" aria-hidden="true" />
             </div>
-            <div className="wordmark-tagline">Aprann · Jwe · Selebre</div>
+            <div className="wordmark-tagline">{t('brand.tagline')}</div>
           </div>
         </div>
 
-        {/* Album-cover frame for the couple art */}
-        <div className="album-frame" role="img" aria-label="Espas pou ilistrasyon koupl la">
+        <div className="album-frame" role="img" aria-label={t('home.hero_alt')}>
           <div className="album-corner tl" aria-hidden="true">✦</div>
           <div className="album-corner tr" aria-hidden="true">✦</div>
           <div className="album-corner bl" aria-hidden="true">✦</div>
@@ -48,8 +49,8 @@ export function HomeScreen({ onStart, onAbout, user, isGuest, onSignIn, onSignOu
             ) : (
               <div className="album-placeholder">
                 <div className="album-pl-icon" aria-hidden="true">💃🕺</div>
-                <div className="album-pl-title">Konpa Royal</div>
-                <div className="album-pl-sub">Upload yon imaj isit la</div>
+                <div className="album-pl-title">{t('home.hero_cover_title')}</div>
+                <div className="album-pl-sub">{t('home.hero_cover_sub')}</div>
               </div>
             )}
           </div>
@@ -57,11 +58,11 @@ export function HomeScreen({ onStart, onAbout, user, isGuest, onSignIn, onSignOu
 
         <div className="home-ctas">
           <button className="cta cta-primary with-ripple" onClick={onStart} type="button">
-            <span>Jwe kounye a</span>
+            <span>{t('home.play')}</span>
             <span className="cta-arrow" aria-hidden="true">▶</span>
           </button>
           <button className="cta cta-secondary with-ripple" onClick={onAbout} type="button">
-            <span>Aprann plis</span>
+            <span>{t('home.learn')}</span>
             <span className="cta-book" aria-hidden="true">📖</span>
           </button>
         </div>

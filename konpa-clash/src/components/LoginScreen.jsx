@@ -1,17 +1,18 @@
-// Screen: magic-link login (cream surface, matches design system).
-// Copy per spec: "Antre pou kenbe pwen ou" + why-to-signin explainer.
-// Guests can also skip and play — "Jwe kòm envite".
+// Screen: magic-link login (cream). Trilingual chrome.
 
 import { useState } from 'react';
 import { useAuth } from '../hooks/useAuth.js';
 import { TanbouRays } from './TanbouRays.jsx';
 import { BottomWave } from './BottomWave.jsx';
 import { SponsorBand } from './SponsorBand.jsx';
+import { LangSwitcher } from './LangSwitcher.jsx';
+import { useT } from '../lib/i18n.jsx';
 
 export function LoginScreen({ onGuest }) {
+  const t = useT();
   const { signInWithEmail } = useAuth();
   const [email, setEmail] = useState('');
-  const [state, setState] = useState('idle'); // idle | sending | sent | error
+  const [state, setState] = useState('idle');
   const [errMsg, setErrMsg] = useState('');
 
   async function handleSubmit(e) {
@@ -23,50 +24,53 @@ export function LoginScreen({ onGuest }) {
       setState('sent');
     } catch (err) {
       setState('error');
-      setErrMsg(err?.message || 'Yon erè rive. Reeseye.');
+      setErrMsg(err?.message || t('login.error_generic'));
     }
   }
 
   return (
     <div className="app surface-light">
       <div className="login">
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
+          <LangSwitcher compact />
+        </div>
         <div className="login-hero">
           <TanbouRays />
         </div>
 
-        <h1 className="login-title">Antre pou kenbe pwen ou</h1>
+        <h1 className="login-title">{t('login.title')}</h1>
         <p className="login-sub">
-          Konekte ak imèl ou pou sove <strong>win-streak</strong> ou,
-          monte nan <strong>klasman an</strong>, e kolekte badj yo.
+          {t('login.sub_pre')} <strong>{t('login.sub_streak')}</strong>
+          {t('login.sub_mid')} <strong>{t('login.sub_leaderboard')}</strong>
+          {t('login.sub_post')}
         </p>
 
         {state === 'sent' ? (
           <div className="login-sent">
             <div className="login-emoji" aria-hidden="true">✉️</div>
-            <p className="login-sent-title">Tcheke imèl ou</p>
+            <p className="login-sent-title">{t('login.sent_title')}</p>
             <p className="login-note">
-              Nou voye yon lyen sikret bay <strong>{email}</strong>. Klike li pou konekte.
+              {t('login.sent_body_pre')} <strong>{email}</strong>{t('login.sent_body_post')}
             </p>
             <button
               className="cta cta-secondary"
               type="button"
               onClick={() => { setState('idle'); setEmail(''); }}
             >
-              Sèvi ak yon lòt imèl
+              {t('login.use_other_email')}
             </button>
           </div>
         ) : (
           <form className="login-form" onSubmit={handleSubmit}>
             <input
               type="email"
-              placeholder="imèl@ou.com"
+              placeholder={t('login.email_placeholder')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
               autoComplete="email"
               className="login-input"
               disabled={state === 'sending'}
-              aria-label="Adrès imèl"
             />
             {state === 'error' && <p className="login-error">{errMsg}</p>}
             <button
@@ -74,19 +78,17 @@ export function LoginScreen({ onGuest }) {
               type="submit"
               disabled={state === 'sending' || !email}
             >
-              {state === 'sending' ? 'Voye lyen…' : 'Voye lyen sikret'}
+              {state === 'sending' ? t('login.sending') : t('login.send_link')}
             </button>
           </form>
         )}
 
-        <div className="login-divider"><span>oswa</span></div>
+        <div className="login-divider"><span>{t('login.or')}</span></div>
 
         <button className="cta cta-secondary" onClick={onGuest} type="button">
-          Jwe kòm envite
+          {t('login.guest_play')}
         </button>
-        <p className="login-guest-note">
-          Kòm envite ou kapab jwe, men pwen ak streak ou p'ap sove.
-        </p>
+        <p className="login-guest-note">{t('login.guest_note')}</p>
       </div>
       <BottomWave />
       <SponsorBand />

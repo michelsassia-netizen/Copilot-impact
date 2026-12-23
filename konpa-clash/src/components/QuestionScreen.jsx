@@ -1,13 +1,11 @@
-// Screen B — Question screen (dark navy)
-// Back chevron + KESYON index + gold coin pill on top.
-// Segmented progress bar. Category (red). Question (Fraunces).
-// A-D answers with gold-hairline borders + circular letter badges.
-// Three power-up buttons. Circular 15s countdown with equalizer bars.
+// Screen B — Question screen (dark navy). Trilingual UI chrome.
+// Question text itself stays in Kreyòl (game content, not chrome).
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { PowerUps } from './PowerUps.jsx';
 import { Timer } from './Timer.jsx';
 import { Confetti } from './Confetti.jsx';
+import { useT } from '../lib/i18n.jsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const QUESTION_TIME = 15;
@@ -20,6 +18,7 @@ export function QuestionScreen({
   onAnswered,
   onBack,
 }) {
+  const t = useT();
   const [selected, setSelected] = useState(null);
   const [locked, setLocked] = useState(false);
   const [seconds, setSeconds] = useState(QUESTION_TIME);
@@ -28,7 +27,6 @@ export function QuestionScreen({
   const [burst, setBurst] = useState(false);
   const tick = useRef(null);
 
-  // Reset per-question state when the question changes
   useEffect(() => {
     setSelected(null);
     setLocked(false);
@@ -37,7 +35,6 @@ export function QuestionScreen({
     setBurst(false);
   }, [question.id]);
 
-  // Countdown
   useEffect(() => {
     if (locked) return;
     tick.current = setInterval(() => {
@@ -73,10 +70,8 @@ export function QuestionScreen({
     if (locked || used[key]) return;
     setUsed((u) => ({ ...u, [key]: true }));
     if (key === '5050') {
-      // hide two wrong options
       const wrongs = [0, 1, 2, 3].filter((i) => i !== question.correctIndex);
-      const pick2 = [wrongs[0], wrongs[1]];
-      setHidden(pick2);
+      setHidden([wrongs[0], wrongs[1]]);
     } else if (key === 'skip') {
       setLocked(true);
       clearInterval(tick.current);
@@ -107,19 +102,17 @@ export function QuestionScreen({
       {burst && <Confetti seed={index + 7} full />}
       <div className="question-screen">
         <div className="q-topbar">
-          <button className="q-back" onClick={onBack} type="button" aria-label="Retounen">
+          <button className="q-back" onClick={onBack} type="button" aria-label={t('q.back_label')}>
             ‹
           </button>
-          <div className="q-index">Kesyon {index + 1} / {total}</div>
-          <div className="coin-pill" aria-label={`${coins} Pwen`}>
+          <div className="q-index">{t('q.kesyon_x_y', { x: index + 1, y: total })}</div>
+          <div className="coin-pill" aria-label={`${coins} ${t('reward.pwen')}`}>
             {coins.toLocaleString()}
           </div>
         </div>
 
         <div className="segmented" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
-          {segments.map((s, i) => (
-            <span key={i} className={`seg ${s}`} />
-          ))}
+          {segments.map((s, i) => <span key={i} className={`seg ${s}`} />)}
         </div>
 
         <div className="q-category">🎵 {question.category}</div>
@@ -142,7 +135,6 @@ export function QuestionScreen({
         </div>
 
         <PowerUps used={used} onUse={usePower} disabled={locked} />
-
         <Timer seconds={seconds} total={QUESTION_TIME} />
       </div>
     </div>

@@ -1,22 +1,16 @@
-// Phase 4 — LIDÈ (Leaderboard)
-// Per spec: Mondyal · Zanmi · Ayiti tabs, season countdown, ranked rows
-// (rank · avatar · username · country flag · wins · win-rate),
-// current user's row highlighted even if outside top 100.
-// Signed-in: reads from Supabase stats + profiles.
-// Guest / no-Supabase: shows a demo leaderboard with synthetic names.
+// LIDÈ with trilingual chrome.
 
 import { useState, useEffect } from 'react';
 import { supabase, supabaseEnabled } from '../lib/supabase.js';
 import { SponsorBand } from './SponsorBand.jsx';
+import { useT } from '../lib/i18n.jsx';
 
-const TABS = [
-  { key: 'mondyal', label: 'Mondyal', emoji: '🌍' },
-  { key: 'zanmi',   label: 'Zanmi',   emoji: '👥' },
-  { key: 'ayiti',   label: 'Ayiti',   emoji: '🇭🇹' },
+const TAB_KEYS = [
+  { key: 'mondyal', labelKey: 'lide.tab_global', emoji: '🌍' },
+  { key: 'zanmi',   labelKey: 'lide.tab_friends', emoji: '👥' },
+  { key: 'ayiti',   labelKey: 'lide.tab_haiti', emoji: '🇭🇹' },
 ];
 
-// Demo rows shown when guest or Supabase not configured — gives the page
-// something to render so Sassia can see the design before real data lands.
 const DEMO_ROWS = [
   { user_id: 'd1', username: 'KingKompa',   country: '🇭🇹', wins: 5450, win_rate: 78, is_me: false },
   { user_id: 'd2', username: 'QueenK',      country: '🇺🇸', wins: 4820, win_rate: 74, is_me: false },
@@ -28,14 +22,13 @@ const DEMO_ROWS = [
   { user_id: 'd8', username: 'TVicedis',    country: '🇺🇸', wins: 2770, win_rate: 63, is_me: false },
   { user_id: 'd9', username: 'HarmonikKid', country: '🇨🇦', wins: 2540, win_rate: 61, is_me: false },
   { user_id: 'd10', username: 'NuLookNu',   country: '🇭🇹', wins: 2380, win_rate: 60, is_me: false },
-  { user_id: 'me', username: 'Ou menm',     country: '🇭🇹', wins: 1250, win_rate: 52, is_me: true },
+  { user_id: 'me', username: 'You',         country: '🇭🇹', wins: 1250, win_rate: 52, is_me: true },
   { user_id: 'd11', username: 'DJCream',    country: '🇫🇷', wins: 1230, win_rate: 50, is_me: false },
 ];
 
 function formatSeasonCountdown() {
-  // Season = current calendar week. Resets Sunday midnight local.
   const now = new Date();
-  const dayOfWeek = now.getDay(); // 0 = Sunday
+  const dayOfWeek = now.getDay();
   const daysLeft = (7 - dayOfWeek) % 7 || 7;
   const end = new Date(now);
   end.setDate(now.getDate() + daysLeft);
@@ -48,15 +41,15 @@ function formatSeasonCountdown() {
 }
 
 export function LeaderboardScreen({ user, isGuest }) {
+  const t = useT();
   const [tab, setTab] = useState('mondyal');
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [countdown, setCountdown] = useState(formatSeasonCountdown());
 
-  // Tick the countdown each minute
   useEffect(() => {
-    const t = setInterval(() => setCountdown(formatSeasonCountdown()), 60_000);
-    return () => clearInterval(t);
+    const id = setInterval(() => setCountdown(formatSeasonCountdown()), 60_000);
+    return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
@@ -67,20 +60,12 @@ export function LeaderboardScreen({ user, isGuest }) {
         setLoading(false);
         return;
       }
-      // Pull from Supabase: top 50 by wins, joined with profiles.
-      // Ayiti tab filters by country = 'HT'; Zanmi placeholder (needs friends table later).
-      let query = supabase
+      const { data, error } = await supabase
         .from('stats')
         .select('user_id, wins, matches_played, profiles(username, country)')
         .order('wins', { ascending: false })
         .limit(50);
-      const { data, error } = await query;
-      if (error) {
-        console.error(error);
-        setRows(DEMO_ROWS);
-        setLoading(false);
-        return;
-      }
+      if (error) { console.error(error); setRows(DEMO_ROWS); setLoading(false); return; }
       let mapped = (data || []).map((r) => ({
         user_id: r.user_id,
         username: r.profiles?.username || 'Jwè',
@@ -100,73 +85,69 @@ export function LeaderboardScreen({ user, isGuest }) {
     load();
   }, [tab, user, isGuest]);
 
-  // Make sure "me" always appears even if outside the top.
   const topSliced = rows.slice(0, 50);
   const meRow = rows.find((r) => r.is_me);
   const meOutsideTop = meRow && !topSliced.includes(meRow);
+  const activeTabLabel = t(TAB_KEYS.find((x) => x.key === tab)?.labelKey || '');
 
   return (
     <div className="app surface-light with-tabbar fade-in">
       <div className="lide">
         <div className="lide-top">
           <div className="lide-crown" aria-hidden="true">👑</div>
-          <h1 className="lide-title">LIDÈ</h1>
-          <div className="lide-season">Fin sezon an nan: <strong>{countdown}</strong></div>
+          <h1 className="lide-title">{t('lide.title')}</h1>
+          <div className="lide-season">{t('lide.season')} <strong>{countdown}</strong></div>
         </div>
 
         <div className="lide-tabs" role="tablist">
-          {TABS.map((t) => (
+          {TAB_KEYS.map((x) => (
             <button
-              key={t.key}
-              className={`lide-tab${tab === t.key ? ' active' : ''}`}
-              onClick={() => setTab(t.key)}
+              key={x.key}
+              className={`lide-tab${tab === x.key ? ' active' : ''}`}
+              onClick={() => setTab(x.key)}
               role="tab"
-              aria-selected={tab === t.key}
+              aria-selected={tab === x.key}
               type="button"
             >
-              <span>{t.emoji}</span> <span>{t.label}</span>
+              <span>{x.emoji}</span> <span>{t(x.labelKey)}</span>
             </button>
           ))}
         </div>
 
         {loading ? (
-          <div className="lide-loading">Chaje…</div>
+          <div className="lide-loading">{t('lide.loading')}</div>
         ) : rows.length === 0 ? (
           <div className="lide-empty">
-            <p>Pa gen anpil jwè nan {TABS.find((t) => t.key === tab)?.label} kounye a.</p>
-            <p className="lide-empty-sub">Konbat kèk match pou w rive sou klasman an.</p>
+            <p>{t('lide.empty_title', { tab: activeTabLabel })}</p>
+            <p className="lide-empty-sub">{t('lide.empty_body')}</p>
           </div>
         ) : (
           <div className="lide-list">
-            {topSliced.map((r, i) => (
-              <Row key={r.user_id} rank={i + 1} row={r} />
-            ))}
+            {topSliced.map((r, i) => <Row key={r.user_id} rank={i + 1} row={r} t={t} />)}
             {meOutsideTop && (
               <>
                 <div className="lide-divider">···</div>
-                <Row rank={rows.indexOf(meRow) + 1} row={meRow} />
+                <Row rank={rows.indexOf(meRow) + 1} row={meRow} t={t} />
               </>
             )}
           </div>
         )}
 
-        <button className="cta cta-secondary lide-more" type="button">
-          Gade plis
-        </button>
+        <button className="cta cta-secondary lide-more" type="button">{t('lide.more')}</button>
       </div>
       <SponsorBand />
     </div>
   );
 }
 
-function Row({ rank, row }) {
+function Row({ rank, row, t }) {
   return (
     <div className={`lide-row${row.is_me ? ' me' : ''}`}>
       <div className="lide-rank">{rank}</div>
       <div className="lide-avatar" aria-hidden="true">{row.username[0].toUpperCase()}</div>
       <div className="lide-id">
         <div className="lide-name">{row.username} <span className="lide-flag">{row.country}</span></div>
-        <div className="lide-sub">{row.win_rate}% genyen</div>
+        <div className="lide-sub">{row.win_rate}{t('lide.win_rate_suffix')}</div>
       </div>
       <div className="lide-wins">{row.wins.toLocaleString()}</div>
     </div>

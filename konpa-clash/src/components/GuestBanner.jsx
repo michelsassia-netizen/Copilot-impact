@@ -1,14 +1,12 @@
-// Slim banner shown to guest players nudging them to sign in.
-// "Konekte pou sove streak ou." per spec.
+import { useT } from '../lib/i18n.jsx';
 
 export function GuestBanner({ onSignIn }) {
+  const t = useT();
   return (
     <div className="guest-banner" role="status">
-      <span className="guest-banner-msg">
-        Konekte pou sove streak ou.
-      </span>
+      <span className="guest-banner-msg">{t('guest.message')}</span>
       <button className="guest-banner-btn" onClick={onSignIn} type="button">
-        Konekte
+        {t('guest.cta')}
       </button>
     </div>
   );
