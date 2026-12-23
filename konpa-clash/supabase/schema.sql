@@ -227,7 +227,25 @@ values
    2, 'red', true, '2000s', 'konpa'),
   ('Nouvo Jenerasyon', 'Apre Carimi, ki gwoup Richard Cavé te fonde?', 'Dènye vag la.',
    'Nu Look', 'Kaï', '5lan', 'Harmonik',
-   1, 'yellow', true, '2010s', 'konpa')
+   1, 'yellow', true, '2010s', 'konpa'),
+  ('Klasik', 'Ki gwo saksofonis ki te rival Nemours e ki te kreye stil "cadence rampa" la?', 'Rivalite yo te fini ak yon match foutbòl 1–1.',
+   'Coupé Cloué', 'Webert Sicot', 'Ti Manno', 'Shleu Shleu',
+   1, 'red', true, '1950s', 'konpa'),
+  ('Old-School', 'Ki premye albòm Carimi ki te fè yo popilè?', 'Lanse mwa Jiyè 2001.',
+   'Ayiti Bang Bang', 'Buzz', 'Invasion', 'Nasty Biznis',
+   0, 'yellow', true, '2000s', 'konpa'),
+  ('Old-School', 'Nan ki ane Carimi te ofisyèlman fini kòm yon gwoup?', 'Mickael Guirand te kite gwoup la.',
+   '2013', '2016', '2018', '2020',
+   1, 'red', true, '2010s', 'konpa'),
+  ('Klasik', 'Ki non premye òkès Nemours ak Sicot te fòme ansanm an 1955?', 'Anvan rivalite a te kòmanse.',
+   'Ensemble Nemours', 'Conjunto International', 'Tropicana', 'Septentrional',
+   1, 'purple', true, '1950s', 'konpa'),
+  ('Rasin', 'Ki gwoup rasin ki te fè albòm "Vodou Adjae" (1991) e ki te nominé pou yon Grammy?', 'Yon bann depi Pòtoprens.',
+   'Boukman Eksperyans', 'RAM', 'Boukan Ginen', 'Racine Mapou',
+   0, 'yellow', true, '1990s', 'rasin'),
+  ('Rasin', 'Ki gwoup rasin te fè "Kalfou Danjere" (1992), yon albòm yo te bane an Ayiti?', 'Menm gwoup "Vodou Adjae".',
+   'Boukman Eksperyans', 'RAM', 'Foula', 'Boukan Ginen',
+   0, 'red', true, '1990s', 'rasin')
 on conflict do nothing;
 
 -- ------------------------------------

@@ -51,6 +51,55 @@ export const VERIFIED_QUESTIONS = [
     options: ['Nu Look', 'Kaï', '5lan', 'Harmonik'],
     correctIndex: 1,
   },
+  // ---- Added Tier-1 verified from the question bank ----
+  {
+    id: 'q7',
+    category: 'Klasik',
+    question: 'Ki gwo saksofonis ki te rival Nemours e ki te kreye stil "cadence rampa" la?',
+    hint: 'Rivalite yo te fini ak yon match foutbòl 1–1.',
+    options: ['Coupé Cloué', 'Webert Sicot', 'Ti Manno', 'Shleu Shleu'],
+    correctIndex: 1,
+  },
+  {
+    id: 'q8',
+    category: 'Old-School',
+    question: 'Ki premye albòm Carimi ki te fè yo popilè?',
+    hint: 'Lanse mwa Jiyè 2001.',
+    options: ['Ayiti Bang Bang', 'Buzz', 'Invasion', 'Nasty Biznis'],
+    correctIndex: 0,
+  },
+  {
+    id: 'q9',
+    category: 'Old-School',
+    question: 'Nan ki ane Carimi te ofisyèlman fini kòm yon gwoup?',
+    hint: 'Mickael Guirand te kite gwoup la.',
+    options: ['2013', '2016', '2018', '2020'],
+    correctIndex: 1,
+  },
+  {
+    id: 'q10',
+    category: 'Klasik',
+    question: 'Ki non premye òkès Nemours ak Sicot te fòme ansanm an 1955?',
+    hint: 'Anvan rivalite a te kòmanse.',
+    options: ['Ensemble Nemours', 'Conjunto International', 'Tropicana', 'Septentrional'],
+    correctIndex: 1,
+  },
+  {
+    id: 'q11',
+    category: 'Rasin',
+    question: 'Ki gwoup rasin ki te fè albòm "Vodou Adjae" (1991) e ki te nominé pou yon Grammy?',
+    hint: 'Yon bann depi Pòtoprens.',
+    options: ['Boukman Eksperyans', 'RAM', 'Boukan Ginen', 'Racine Mapou'],
+    correctIndex: 0,
+  },
+  {
+    id: 'q12',
+    category: 'Rasin',
+    question: 'Ki gwoup rasin te fè "Kalfou Danjere" (1992), yon albòm yo te bane an Ayiti?',
+    hint: 'Menm gwoup "Vodou Adjae".',
+    options: ['Boukman Eksperyans', 'RAM', 'Foula', 'Boukan Ginen'],
+    correctIndex: 0,
+  },
 ];
 
 function shuffle(arr) {

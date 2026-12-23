@@ -1541,12 +1541,32 @@ a:focus-visible {
   border-radius: var(--radius);
   padding: 12px;
   background:
-    linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 60%, var(--navy) 100%);
+    linear-gradient(145deg, #050816 0%, #0a1024 55%, #06070f 100%);
   box-shadow:
-    0 14px 36px rgba(15, 27, 61, 0.32),
+    0 24px 56px rgba(5, 8, 22, 0.55),
+    0 14px 36px rgba(15, 27, 61, 0.45),
     inset 0 0 0 1px var(--gold-deep),
-    inset 0 0 0 4px rgba(232, 183, 74, 0.15),
-    inset 0 0 0 5px var(--gold-deep);
+    inset 0 0 0 4px rgba(232, 183, 74, 0.2),
+    inset 0 0 0 5px var(--gold-deep),
+    inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Dark ambient halo bleeding into the cream around the frame */
+.album-frame::before {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  border-radius: calc(var(--radius) + 16px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 8, 22, 0.55) 0%,
+    rgba(5, 8, 22, 0.28) 35%,
+    rgba(5, 8, 22, 0.08) 65%,
+    transparent 80%
+  );
+  filter: blur(14px);
+  z-index: -1;
+  pointer-events: none;
 }
 .album-inner {
   position: relative;
@@ -1554,14 +1574,28 @@ a:focus-visible {
   height: 100%;
   border-radius: calc(var(--radius) - 10px);
   overflow: hidden;
-  background: #0a1024;
+  background: #04060f;
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(232, 183, 74, 0.2);
 }
 .album-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: saturate(1.08) contrast(1.02);
+  filter: saturate(1.08) contrast(1.05) brightness(0.92);
+}
+/* Darken the edges of the photo so it fuses with the frame */
+.album-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(5, 8, 22, 0.55) 85%),
+    linear-gradient(180deg, rgba(5, 8, 22, 0.3) 0%, transparent 25%, transparent 70%, rgba(5, 8, 22, 0.55) 100%);
+  pointer-events: none;
+  mix-blend-mode: multiply;
 }
 .album-placeholder {
   position: absolute;
