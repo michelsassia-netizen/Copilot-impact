@@ -327,7 +327,23 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin: 0 -16px 10px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #060a18 0%, #0a1024 70%, #0f1b3d 100%);
+  border-bottom: 2px solid var(--gold-deep);
+  box-shadow: 0 6px 18px rgba(5, 8, 22, 0.35);
+  position: relative;
+}
+
+.home-top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--red) 15%, var(--red-brt) 50%, var(--red) 85%, transparent);
+  opacity: 0.85;
 }
 
 .flag-roundel {
@@ -1533,30 +1549,36 @@ a:focus-visible {
 /* Refined wordmark — tighter, more editorial */
 .wordmark-konpa {
   font-family: var(--font-script);
-  font-weight: 400;
+  font-weight: 700;
   font-style: normal;
-  font-size: 88px;
+  font-size: 104px;
   color: var(--gold-deep);
-  letter-spacing: -1px;
+  letter-spacing: -2px;
   line-height: 0.9;
   text-transform: none;
-  background: linear-gradient(180deg, #a07842 0%, #7d5a2a 60%, #5a3f1c 100%);
+  background: linear-gradient(180deg, #c9a362 0%, #a07842 40%, #7d5a2a 75%, #4a3015 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 2px 0 rgba(90, 63, 28, 0.08);
+  text-shadow: 0 3px 0 rgba(90, 63, 28, 0.12), 0 6px 16px rgba(90, 63, 28, 0.18);
+  filter: drop-shadow(0 2px 6px rgba(90, 63, 28, 0.25));
 }
 
 .wordmark-clash {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 18px;
+  font-weight: 900;
+  font-size: 22px;
   color: var(--red);
-  letter-spacing: 10px;
+  letter-spacing: 12px;
   text-transform: lowercase;
   font-style: italic;
-  font-variation-settings: 'opsz' 144, 'SOFT' 100;
-  padding-left: 10px;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  padding-left: 12px;
+  background: linear-gradient(180deg, #a52a3a 0%, #7d2030 60%, #5a1824 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 10px rgba(125, 32, 48, 0.3);
 }
 
 .wordmark-clash-dash {
@@ -2144,8 +2166,8 @@ a:focus-visible {
 }
 
 @media (max-width: 360px) {
-  .wordmark-konpa { font-size: 52px; }
-  .wordmark-clash { font-size: 28px; letter-spacing: 6px; }
+  .wordmark-konpa { font-size: 76px; }
+  .wordmark-clash { font-size: 18px; letter-spacing: 8px; }
   .q-text { font-size: 22px; }
 }
 
