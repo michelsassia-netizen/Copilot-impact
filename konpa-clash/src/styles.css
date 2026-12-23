@@ -1854,12 +1854,13 @@ a:focus-visible {
 /* Album-cover frame for the couple art */
 .album-frame {
   position: relative;
-  margin: 14px auto 10px;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  max-height: 420px;
+  margin: 10px auto 8px;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  max-width: 320px;
+  max-height: 320px;
   border-radius: var(--radius);
-  padding: 12px;
+  padding: 10px;
   background:
     linear-gradient(145deg, #050816 0%, #0a1024 55%, #06070f 100%);
   box-shadow:
