@@ -55,6 +55,8 @@ export const TRANSLATIONS = {
     'q.power_skip': 'Sote kesyon',
     'q.power_time': 'Tan siplemantè',
     'q.timer_aria': 'Konpte dèyè',
+    'q.to_verify': '⚠ Pou verifye',
+    'q.to_verify_full': 'Repons sa a poko verifye — tcheke anvan ou ekout sou li.',
 
     // Reward
     'reward.bravo': 'BRAVO !',
@@ -217,6 +219,8 @@ export const TRANSLATIONS = {
     'q.power_skip': 'Passer',
     'q.power_time': 'Temps bonus',
     'q.timer_aria': 'Compte à rebours',
+    'q.to_verify': '⚠ À vérifier',
+    'q.to_verify_full': 'Cette réponse n\'est pas encore vérifiée — à confirmer.',
 
     'reward.bravo': 'BRAVO !',
     'reward.correct_sub': 'Bonne réponse',
@@ -367,6 +371,8 @@ export const TRANSLATIONS = {
     'q.power_skip': 'Skip',
     'q.power_time': 'Extra time',
     'q.timer_aria': 'Countdown',
+    'q.to_verify': '⚠ To verify',
+    'q.to_verify_full': 'This answer is not verified yet — double-check before trusting it.',
 
     'reward.bravo': 'BRAVO !',
     'reward.correct_sub': 'Correct answer',

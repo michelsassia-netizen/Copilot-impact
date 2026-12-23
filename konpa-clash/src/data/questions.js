@@ -890,10 +890,751 @@ export const VERIFIED_QUESTIONS = [
     hint: T('Premye peyi nwa endepandan nan mond lan.', 'Première nation noire indépendante au monde.', 'First independent Black nation in the world.'),
     options: ['1791', '1804', '1820', '1844'],
     correctIndex: 1 },
+
+  // ===== UNVERIFIED BLOCK (verified:false) =====
+  // The questions below come from Sassia's 200-question research doc but
+  // I could NOT cross-check them against Wikipedia or konpa.info in this
+  // session. They're plausible — most are song attributions and
+  // inner-band transfers — but need her (or a Haitian-music specialist)
+  // to confirm before shipping to real players. The UI shows a small
+  // "⚠ Pou verifye" badge during play so she knows which ones to check.
+
+  // Tabou Combo attributions
+  { id:'u001', verified:false, category:'old_school',
+    question: T('Ki gwoup ki chante klasik "Anba Dra"?',
+                'Quel groupe a interprété le classique "Anba Dra"?',
+                'Which group performed the classic "Anba Dra"?'),
+    hint: T('Gwoup entènasyonal.', 'Groupe international.', 'International band.'),
+    options: ['Tabou Combo', 'Carimi', 'Klass', 'T-Vice'], correctIndex: 0 },
+
+  { id:'u002', verified:false, category:'old_school',
+    question: T('Ki gwoup ki chante "Dame La Plata"?',
+                'Quel groupe a interprété "Dame La Plata"?',
+                'Which group performed "Dame La Plata"?'),
+    hint: T('Vwa Shoubou.', 'La voix de Shoubou.', "Shoubou's voice."),
+    options: ['Tabou Combo', 'Carimi', 'T-Vice', 'Harmonik'], correctIndex: 0 },
+
+  // Les Frères Déjean / Old-school songs
+  { id:'u003', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak chante "Arette"?',
+                'Quel groupe est associé à la chanson "Arette"?',
+                'Which group is associated with "Arette"?'),
+    hint: T('Gwoup fanmi Déjean.', 'Groupe de la famille Déjean.', 'Déjean family group.'),
+    options: ['Les Frères Déjean', 'Tabou Combo', 'Harmonik', 'Djakout #1'], correctIndex: 0 },
+
+  // D.P. Express
+  { id:'u004', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak chante "David" nan ane 1980?',
+                "Quel groupe est associé à la chanson 'David' des années 1980?",
+                "Which group is linked to the 1980s song 'David'?"),
+    hint: T('Soti nan Les Gypsies.', 'Sortis des Gypsies.', 'Grew out of Les Gypsies.'),
+    options: ['D.P. Express', 'Nu-Look', 'KAI', 'Harmonik'], correctIndex: 0 },
+
+  { id:'u005', verified:false, category:'old_school',
+    question: T('Ki gwoup ki te soti nan transfòmasyon Les Gypsies yo?',
+                'Quel groupe est issu de la transformation des Gypsies?',
+                "Which group emerged from Les Gypsies's transformation?"),
+    hint: T('Dezyèm non "Express".', "Un nom avec 'Express'.", "A name with 'Express'."),
+    options: ['D.P. Express', 'Carimi', 'Zenglen', 'Klass'], correctIndex: 0 },
+
+  { id:'u006', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak chante "Ensem\' Ensem\'"?',
+                'Quel groupe est associé à la chanson "Ensem\' Ensem\'"?',
+                "Which group is associated with 'Ensem' Ensem''?"),
+    hint: T('Soti nan Les Gypsies.', 'Du même groupe D.P.', 'Same D.P. group.'),
+    options: ['D.P. Express', 'Nu-Look', 'Klass', 'KAI'], correctIndex: 0 },
+
+  // Nemours songs
+  { id:'u007', verified:false, category:'klasik',
+    question: T('Ki konpozitè klasik "Compas Mondial"?',
+                'Qui a composé le classique "Compas Mondial"?',
+                "Who composed the classic 'Compas Mondial'?"),
+    hint: T('Papa konpa.', 'Le père du konpa.', 'The father of konpa.'),
+    options: ['Nemours Jean-Baptiste', 'Tabou Combo', 'Djakout #1', 'Nu-Look'], correctIndex: 0 },
+
+  // Henri-Pierre Noël
+  { id:'u008', verified:false, category:'atis',
+    question: T('Ki atis ki chante "Back Home… Sweet Home"?',
+                'Quel artiste a chanté "Back Home… Sweet Home"?',
+                "Which artist sang 'Back Home… Sweet Home'?"),
+    hint: T('Non enterrupt ak Noël.', 'Son nom finit par Noël.', 'His surname is Noël.'),
+    options: ['Henri-Pierre Noël', 'Coupé Cloué', 'Webert Sicot', 'Shoubou'], correctIndex: 0 },
+
+  // Skah-Shah
+  { id:'u009', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak chante "Amba Rozo"?',
+                'Quel groupe est associé à "Amba Rozo"?',
+                "Which group is linked to 'Amba Rozo'?"),
+    hint: T('Gwoup ak "Shah" nan non li.', "Groupe avec 'Shah' dans son nom.", "Group with 'Shah' in its name."),
+    options: ['Skah-Shah #1', 'System Band', 'Tabou Combo', 'Klass'], correctIndex: 0 },
+
+  // Volo Volo
+  { id:'u010', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak chante "Bagay La Dominem"?',
+                'Quel groupe est associé à "Bagay La Dominem"?',
+                "Which group is linked to 'Bagay La Dominem'?"),
+    hint: T('Soti Boston.', 'Vient de Boston.', 'From Boston.'),
+    options: ['Volo Volo', 'Carimi', 'Nu-Look', 'KAI'], correctIndex: 0 },
+
+  { id:'u011', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak non "Volo Volo de Boston"?',
+                'Quel groupe est associé au nom "Volo Volo de Boston"?',
+                "Which group is called 'Volo Volo de Boston'?"),
+    hint: T('Menm non repete.', 'Nom qui se répète.', 'Repeated name.'),
+    options: ['Volo Volo', 'Tabou Combo', 'System Band', 'KAI'], correctIndex: 0 },
+
+  // Les Fantaisistes de Carrefour
+  { id:'u012', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak chante "Désordre Musical"?',
+                'Quel groupe est associé à "Désordre Musical"?',
+                "Which group is linked to 'Désordre Musical'?"),
+    hint: T('Gwoup Carrefour.', 'Groupe de Carrefour.', 'Carrefour group.'),
+    options: ['Les Fantaisistes de Carrefour', 'Carimi', 'Klass', 'Nu-Look'], correctIndex: 0 },
+
+  { id:'u013', verified:false, category:'old_school',
+    question: T('Ki gwoup ki te gen chantè Ricot Mazarin kòm youn nan gwo vwa li yo?',
+                'Quel groupe comptait Ricot Mazarin parmi ses grandes voix?',
+                'Which group had Ricot Mazarin as one of its major voices?'),
+    hint: T('Gwoup Carrefour.', 'Groupe de Carrefour.', 'Carrefour group.'),
+    options: ['Les Fantaisistes de Carrefour', 'Tabou Combo', 'Magnum Band', 'D.P. Express'], correctIndex: 0 },
+
+  // Nickenson Prud'Homme
+  { id:'u014', verified:false, category:'nouvo',
+    question: T('Ki atis ki chante "Deception" an 2005?',
+                'Quel artiste a chanté "Deception" en 2005?',
+                "Which artist sang 'Deception' in 2005?"),
+    hint: T('Non ki kòmanse ak Nick.', "Un prénom qui commence par Nick.", 'A name starting with Nick.'),
+    options: ["Nickenson Prud'Homme", 'Alan Cavé', 'Gazzman Couleur', 'Shoubou'], correctIndex: 0 },
+
+  // Les Shleu-Shleu + Mini-Jazz
+  { id:'u015', verified:false, category:'klasik',
+    question: T('Ki gwoup ki te gen gwo enfliyans nan mouvman Mini-Jazz la?',
+                'Quel groupe a eu une grande influence dans le mouvement Mini-Jazz?',
+                'Which group was very influential in the Mini-Jazz movement?'),
+    hint: T('Non ki kòmanse ak Les Shleu.', "Nom qui commence par 'Les Shleu'.", "Name starting with 'Les Shleu'."),
+    options: ['Les Shleu-Shleu', 'Klass', 'Carimi', 'T-Vice'], correctIndex: 0 },
+
+  { id:'u016', verified:false, category:'klasik',
+    question: T('Ki gwoup ki asosye ak chante "Carnaval Devinez"?',
+                'Quel groupe est associé à "Carnaval Devinez"?',
+                "Which group is linked to 'Carnaval Devinez'?"),
+    hint: T('Gwoup Mini-Jazz klasik.', 'Groupe classique du Mini-Jazz.', 'Classic Mini-Jazz group.'),
+    options: ['Les Shleu-Shleu', 'Carimi', 'Harmonik', 'T-Vice'], correctIndex: 0 },
+
+  { id:'u017', verified:false, category:'klasik',
+    question: T('Ki gwoup ki asosye ak chante "Dada\'s 4-3"?',
+                "Quel groupe est associé à 'Dada's 4-3'?",
+                "Which group is linked to 'Dada's 4-3'?"),
+    hint: T('Gwoup Mini-Jazz.', 'Groupe Mini-Jazz.', 'Mini-Jazz group.'),
+    options: ['Les Shleu-Shleu', 'Magnum Band', 'System Band', 'T-Vice'], correctIndex: 0 },
+
+  { id:'u018', verified:false, category:'klasik',
+    question: T('Ki gwoup ki te vin popilè ak klasik diaspora "New York City" (atribi menmman Tabou Combo)?',
+                'Quel groupe a popularisé le classique diaspora "New York City"?',
+                "Which group popularized the diaspora classic 'New York City'?"),
+    hint: T('Gwoup kondi an 1968.', 'Groupe formé en 1968.', 'Group formed in 1968.'),
+    options: ['Tabou Combo', 'Skah Shah', 'Les Shleu Shleu', 'D-Zine'], correctIndex: 0 },
+
+  // Coupé Cloué / Trio Select connections
+  { id:'u019', verified:false, category:'klasik',
+    question: T('Ki gwoup Coupé Cloué te dirije, li te rele "Roi Coupé" nan Afrik?',
+                'Quel groupe Coupé Cloué dirigeait-il, lui ayant valu le surnom "Roi Coupé"?',
+                'Which group did Coupé Cloué lead, earning him the "Roi Coupé" nickname?'),
+    hint: T('Non ki vle di "chwazi".', "Nom qui veut dire 'choisir'.", "Name meaning 'to choose'."),
+    options: ['Trio Select', 'Septentrional', 'Tropicana', 'Skah Shah'], correctIndex: 0 },
+
+  // Scorpio
+  { id:'u020', verified:false, category:'old_school',
+    question: T('Ki gwoup ki asosye ak Robert Martino ak son gita li?',
+                'Quel groupe est associé à Robert Martino et à son son de guitare?',
+                "Which group is associated with Robert Martino and his guitar sound?"),
+    hint: T('Non siy astwolojik.', 'Nom de signe astrologique.', 'Astrological sign name.'),
+    options: ['Scorpio', 'Carimi', 'Djakout #1', 'Klass'], correctIndex: 0 },
+
+  // T-Vice extras
+  { id:'u021', verified:false, category:'old_school',
+    question: T('Ki de gwoup ki te nan gwo rivalite kanaval pandan plizyè ane?',
+                'Quels deux groupes ont eu une grande rivalité carnaval pendant des années?',
+                'Which two groups had a long-running carnival rivalry?'),
+    hint: T('Gouyad vs. enèji.', 'Gouyad vs. énergie.', 'Gouyad vs. energy.'),
+    options: ['T-Vice ak Djakout Mizik', 'Carimi ak Tabou Combo', 'Magnum Band ak System Band', 'Nu-Look ak Klass'], correctIndex: 0 },
+
+  { id:'u022', verified:false, category:'atis',
+    question: T('Ki lòt atis T-Vice te gen rivalite mizikal ak li nan epòk kanaval la?',
+                'Avec quel autre artiste T-Vice a-t-il eu une rivalité carnaval?',
+                "Which other artist did T-Vice have a carnival rivalry with?"),
+    hint: T('Pita li te vin Prezidan.', 'Devenu plus tard Président.', 'Later became President.'),
+    options: ['Sweet Micky', 'Nemours', 'Coupé Cloué', 'Martha Jean-Claude'], correctIndex: 0 },
+
+  // Les Shleu-Shleu members / Carimi / various
+  { id:'u023', verified:false, category:'old_school',
+    question: T('Ki gwoup ki te popilarize chante "Ayiti (Bang Bang)"?',
+                'Quel groupe a popularisé "Ayiti (Bang Bang)"?',
+                "Which group popularized 'Ayiti (Bang Bang)'?"),
+    hint: T('Fondatè yo soti K-Dans.', 'Fondateurs issus de K-Dans.', 'Founders from K-Dans.'),
+    options: ['Carimi', 'Klass', 'Nu-Look', 'Harmonik'], correctIndex: 0 },
+
+  // Richie / Klass / Pipo
+  { id:'u024', verified:false, category:'nouvo',
+    question: T('Ki vre non Pipo, kochantè Klass?',
+                'Quel est le vrai nom de Pipo, cochanteur de Klass?',
+                "What is the real name of Pipo, Klass's co-singer?"),
+    hint: T('Non ki kòmanse ak E.', 'Prénom qui commence par E.', 'Name starting with E.'),
+    options: ['Edersse Stanis', 'Edner Stanis', 'Pierre Stanis', 'Eddy Stanis'], correctIndex: 0 },
+
+  { id:'u025', verified:false, category:'nouvo',
+    question: T('Anvan Klass, nan ki gwoup Pipo te chante?',
+                'Avant Klass, dans quel groupe Pipo chantait-il?',
+                'Before Klass, which group did Pipo sing in?'),
+    hint: T('Gwoup Monreyal.', 'Groupe de Montréal.', 'Montreal group.'),
+    options: ['Passion', 'Carimi', 'Tabou Combo', 'Magnum Band'], correctIndex: 0 },
+
+  { id:'u026', verified:false, category:'nouvo',
+    question: T('Ki lòt gwoup Pipo te chante ladan l anvan Klass?',
+                'Dans quel autre groupe Pipo a-t-il chanté avant Klass?',
+                'Which other group did Pipo sing in before Klass?'),
+    hint: T('Non ki fini ak "out".', "Nom qui finit par 'out'.", "Name ending in 'out'."),
+    options: ['Hangout', 'T-Vice', 'Djakout #1', 'System Band'], correctIndex: 0 },
+
+  // Alan Cavé Zin follow-ups
+  { id:'u027', verified:false, category:'atis',
+    question: T('Nan ki gwoup Alan Cavé te chante anvan karyè solo li?',
+                'Dans quel groupe Alan Cavé chantait-il avant sa carrière solo?',
+                'Which group did Alan Cavé sing in before his solo career?'),
+    hint: T('Twa lèt.', 'Trois lettres.', 'Three letters.'),
+    options: ['Zin', 'Zenglen', 'Carimi', 'Nu-Look'], correctIndex: 0 },
+
+  // T-Vice Martino family
+  { id:'u028', verified:false, category:'atis',
+    question: T('Ki fanmi twa frè T-Vice soti (Roberto, Reynaldo…)?',
+                'De quelle famille sont les frères T-Vice (Roberto, Reynaldo…)?',
+                "Which family do the T-Vice brothers (Roberto, Reynaldo…) come from?"),
+    hint: T('Fanmi gitaris rekonèt.', 'Famille de guitariste renommé.', 'Famous guitarist family.'),
+    options: ['Famni Martino', 'Famni Guirand', 'Famni Cavé', 'Famni Vieux'], correctIndex: 0 },
+
+  // System Band deep
+  { id:'u029', verified:false, category:'old_school',
+    question: T('Ki konpozitè chante "César" System Band te fè popilè an 1990?',
+                'Qui a composé la chanson "César" popularisée par System Band en 1990?',
+                "Who composed the 1990 System Band hit 'César'?"),
+    hint: T('Non komèt ak "Michel-Ange".', "Prénom commence par Michel-Ange.", "Name starts with Michel-Ange."),
+    options: ['Michel-Ange Bazile', 'Dadou Pasquet', 'Isnard Douby', 'Robert Martino'], correctIndex: 0 },
+
+  { id:'u030', verified:false, category:'old_school',
+    question: T('Nan ki ane System Band te pibliye albòm "Se Nou\'k Kon\'n Fè\'l"?',
+                'En quelle année System Band a-t-il sorti "Se Nou\'k Kon\'n Fè\'l"?',
+                "In what year did System Band release 'Se Nou'k Kon'n Fè'l'?"),
+    hint: T('Kòmansman ane 2010 yo.', 'Début des années 2010.', 'Start of 2010s.'),
+    options: ['2006', '2009', '2011', '2015'], correctIndex: 2 },
+
+  // Sweet Micky deep
+  { id:'u031', verified:false, category:'atis',
+    question: T('Ki vre non "Sweet Micky" an plis ak non komèt ki konn enterese?',
+                'Quel est le vrai prénom de "Sweet Micky"?',
+                "What is 'Sweet Micky's' real first name?"),
+    hint: T('Pwononsyasyon fransè.', 'Prononciation française.', 'French pronunciation.'),
+    options: ['Michel', 'Mickael', 'Michael', 'Micky'], correctIndex: 0 },
+
+  // Djakout extras
+  { id:'u032', verified:false, category:'nouvo',
+    question: T('Ki chantè ki te fè pati Djakout Mizik anvan li te vin yon gwo non nan politik?',
+                'Quel chanteur était dans Djakout Mizik avant de devenir une figure politique?',
+                'Which singer was in Djakout Mizik before becoming a political figure?'),
+    hint: T('Non ki sanble ak Gracia.', 'Prénom qui ressemble à Gracia.', 'Name like Gracia.'),
+    options: ['Gracia Delva', 'Arly Larivière', 'Gazzman Couleur', 'Roberto Martino'], correctIndex: 0 },
+
+  // Rutshelle / modern pop
+  { id:'u033', verified:false, category:'nouvo',
+    question: T('Ki chantè fanm konpa/pop ki popilè ak chante "Kite\'m Vole"?',
+                'Quelle chanteuse konpa/pop est connue pour "Kite\'m Vole"?',
+                "Which konpa/pop female singer is known for 'Kite'm Vole'?"),
+    hint: T('Non ki kòmanse ak R.', 'Prénom qui commence par R.', 'Name starting with R.'),
+    options: ['Rutshelle Guillaume', 'Vanessa Désir', 'Darline Desca', 'Phyllisia Ross'], correctIndex: 0 },
+
+  // Gazzman real name
+  { id:'u034', verified:false, category:'atis',
+    question: T('Ki non konplè Gazzman Couleur?',
+                'Quel est le nom complet de Gazzman Couleur?',
+                "What is Gazzman Couleur's full name?"),
+    hint: T('Siyati ki kòmanse ak P.', "Nom qui commence par P.", "Surname starting with P."),
+    options: ['Gazzman Pierre', 'Gazzman Jean', 'Gazzman Charles', 'Gazzman Joseph'], correctIndex: 0 },
+
+  // T-Vice albums per spec
+  { id:'u035', verified:false, category:'old_school',
+    question: T('Ki premye albòm T-Vice te pibliye an 1994?',
+                'Quel est le premier album de T-Vice sorti en 1994?',
+                "What was T-Vice's debut album, released in 1994?"),
+    hint: T('De mo, premye li "Kompa".', 'Deux mots, commence par "Kompa".', 'Two words, starts with "Kompa".'),
+    options: ['Kompa Kontak', 'In the House', "Ban m T-Vice mwen", 'Majestic'], correctIndex: 0 },
+
+  { id:'u036', verified:false, category:'old_school',
+    question: T('Ki albòm T-Vice te pibliye an 1998 ki te konfime popilarite gwoup la?',
+                'Quel album de T-Vice sorti en 1998 a confirmé leur popularité?',
+                "Which 1998 T-Vice album confirmed their popularity?"),
+    hint: T('Komanse ak "Ban\'m".', "Commence par 'Ban'm'.", "Starts with 'Ban'm'."),
+    options: ["Ban m T-Vice mwen", 'Kompa Kontak', "Di'm Sa'w We", 'Majestic'], correctIndex: 0 },
+
+  // Nu-Look / Arly songs
+  { id:'u037', verified:false, category:'nouvo',
+    question: T('Ki chante sou albòm "Abò" Nu-Look ki te vin youn nan gwo siksè Arly Larivière?',
+                'Quelle chanson sur l\'album "Abò" de Nu-Look est un grand succès d\'Arly Larivière?',
+                "Which song on Nu-Look's 'Abò' became a big Arly Larivière hit?"),
+    hint: T('Kesyon vèsyon anglè.', "Question en version anglaise.", "A question-style English title."),
+    options: ['Is It Real?', 'Ayiti Bang Bang', 'Tu me touches', 'Nasty Biznis'], correctIndex: 0 },
+
+  { id:'u038', verified:false, category:'nouvo',
+    question: T('Ki lòt chante Nu-Look ki sou albòm "Abò"?',
+                'Quelle autre chanson figure sur l\'album "Abò" de Nu-Look?',
+                "Which other song is on Nu-Look's 'Abò'?"),
+    hint: T('Mo fransè pou "match".', 'Mot français pour "match".', 'French for "match".'),
+    options: ['Compétition', 'Anba Dra', 'Nasty Biznis', 'New York City'], correctIndex: 0 },
+
+  // King of Zouk-ish / Carimi albums
+  { id:'u039', verified:false, category:'atis',
+    question: T('Ki moun ki te chante prensipalman sou albòm Nasty Biznis Carimi?',
+                'Qui a principalement chanté sur l\'album Nasty Biznis de Carimi?',
+                "Who was the main vocalist on Carimi's Nasty Biznis?"),
+    hint: T('Fondatè ki te kite 2016.', 'Fondateur parti en 2016.', 'Founder who left in 2016.'),
+    options: ['Mickael Guirand', 'Carlo Vieux', 'Richard Cavé', 'Glenny Benoit'], correctIndex: 0 },
+
+  // Instrumentation / terminology
+  { id:'u040', verified:false, category:'enstriman',
+    question: T('Ki enstriman ki bay son metalik regilye nan seksyon pèkisyon konpa?',
+                'Quel instrument donne le son métallique régulier dans la section percussion konpa?',
+                "Which instrument gives the regular metallic sound in konpa percussion?"),
+    hint: T('Son "ting ting".', 'Son "ting ting".', 'The "ting ting" sound.'),
+    options: ['Kloch', 'Vyolon', 'Akòdeyon', 'Gita elektrik'], correctIndex: 0 },
+
+  { id:'u041', verified:false, category:'enstriman',
+    question: T('Ki enstriman ki bay son "tchik-tchik" lè mizisyen souke li?',
+                'Quel instrument produit le son "tchik-tchik" quand on le secoue?',
+                'Which instrument makes the "tchik-tchik" sound when shaken?'),
+    hint: T('Non menm mo repete.', 'Mot qui se répète.', 'Repeated word.'),
+    options: ['Tchatcha', 'Saksofòn', 'Bas', 'Twonpèt'], correctIndex: 0 },
+
+  { id:'u042', verified:false, category:'enstriman',
+    question: T('Ki yon enstriman "graj" ye nan konpa?',
+                'Qu\'est-ce que le "graj" dans le konpa?',
+                'What is the "graj" in konpa?'),
+    hint: T('Yo grate li.', 'On le gratte.', "It's scraped."),
+    options: ['Yon enstriman ki grate pou bay ritm', 'Yon kalite gita', 'Yon tanbou bas', 'Yon pyano elektrik'], correctIndex: 0 },
+
+  { id:'u043', verified:false, category:'enstriman',
+    question: T('Ki enstriman ki pataje avèk kiltirèlman ak Dominika pou "cadence-lypso"?',
+                'Quel style partage son héritage avec la Dominique sous le nom "cadence-lypso"?',
+                'Which style shares heritage with Dominica as "cadence-lypso"?'),
+    hint: T('Yon mo sanble "cadence".', 'Un mot proche de "cadence".', 'A word close to "cadence".'),
+    options: ['Kadans', 'Zouk', 'Salsa', 'Reggae'], correctIndex: 0 },
+
+  // General konpa knowledge
+  { id:'u044', verified:false, category:'istwa',
+    question: T('Ki lòt estil mizik ayisyen ki te egziste anvan konpa?',
+                'Quel autre style musical haïtien existait avant le konpa?',
+                'Which other Haitian musical style existed before konpa?'),
+    hint: T('Chante popilè ak gita.', 'Chansons populaires à la guitare.', 'Popular guitar songs.'),
+    options: ['Twoubadou', 'Reggaeton', 'Hip-hop', 'Dancehall'], correctIndex: 0 },
+
+  { id:'u045', verified:false, category:'istwa',
+    question: T('Ki diferans prensipal Mini-Jazz te pote nan konpa?',
+                'Quelle est la différence principale apportée par le Mini-Jazz au konpa?',
+                'What was the main change Mini-Jazz brought to konpa?'),
+    hint: T('Gita elektrik ak ti gwoup.', 'Guitares électriques et petits groupes.', 'Electric guitars and small bands.'),
+    options: ['Ti gwoup ak gita elektrik plis devan', 'Sèlman tanbou', 'Elimine bas la', 'Sèvi sèlman ak vwa'], correctIndex: 0 },
+
+  { id:'u046', verified:false, category:'istwa',
+    question: T('Kisa "Konpa Dirèk" vle di literalman?',
+                'Que signifie littéralement "Konpa Dirèk"?',
+                'What does "Konpa Dirèk" literally mean?'),
+    hint: T('Ritm dwat.', 'Rythme droit.', 'Straight rhythm.'),
+    options: ['Yon ritm ki mache dwat, san anpil konplikasyon', 'Yon mizik ki pa gen bat', 'Yon mizik ki pa gen bas', 'Yon mizik pou mache sèlman'], correctIndex: 0 },
+
+  // KAI / Richard Cavé
+  { id:'u047', verified:false, category:'nouvo',
+    question: T('Ki gwoup Richard Cavé te fonde apre separasyon Carimi an 2016?',
+                'Quel groupe Richard Cavé a-t-il fondé après la séparation de Carimi?',
+                "Which group did Richard Cavé found after Carimi's split?"),
+    hint: T('Twa lèt, siyay mounday.', 'Trois lettres.', 'Three letters.'),
+    options: ['Kaï', 'Vayb', '5lan', 'Harmonik'], correctIndex: 0 },
+
+  // Boukman / Lolo deep
+  { id:'u048', verified:false, category:'rasin',
+    question: T('Ki de lèt yo trouve nan non "Boukman Eksperyans" ki soti nan Jimi Hendrix?',
+                'Quel mot dans "Boukman Eksperyans" vient de Jimi Hendrix?',
+                "Which word in 'Boukman Eksperyans' comes from Jimi Hendrix?"),
+    hint: T('Vèsyon kreyòl mo anglè.', 'Version créole d\'un mot anglais.', 'Kreyòl version of an English word.'),
+    options: ['Eksperyans', 'Boukman', 'Lolo', 'Vodou'], correctIndex: 0 },
+
+  { id:'u049', verified:false, category:'rasin',
+    question: T('Ki moun Dutty Boukman te ye nan istwa Ayiti?',
+                'Qui était Dutty Boukman dans l\'histoire d\'Haïti?',
+                'Who was Dutty Boukman in Haitian history?'),
+    hint: T('Seremoni 1791.', 'Cérémonie de 1791.', '1791 ceremony.'),
+    options: ['Prèt vodou revolisyon an', 'Prezidan', 'Mizisyen klasik', 'Jwè foutbòl'], correctIndex: 0 },
+
+  // Modern pop / various
+  { id:'u050', verified:false, category:'nouvo',
+    question: T('Ki chantè fanm ki popilè ak Konpa Love (Darline, Phyllisia, Vanessa)?',
+                'Quelle chanteuse femme est populaire en Konpa Love?',
+                'Which female singer is popular in Konpa Love?'),
+    hint: T('Twa non popilè.', 'Trois noms populaires.', 'Three popular names.'),
+    options: ['Darline Desca', 'Pipo', 'Richie', 'Shabba'], correctIndex: 0 },
+
+  // Richard Cavé family deep
+  { id:'u051', verified:false, category:'atis',
+    question: T('Ki moun ki se pitit konpozitè Daniel Larivière?',
+                'Qui est le fils du compositeur Daniel Larivière?',
+                "Who is the composer Daniel Larivière's son?"),
+    hint: T('Fondatè Nu-Look.', 'Fondateur de Nu-Look.', "Nu-Look's founder."),
+    options: ['Arly Larivière', 'Gazzman Couleur', 'Pipo', 'Dadou Pasquet'], correctIndex: 0 },
+
+  // Nemours birthplace etc
+  { id:'u052', verified:false, category:'fondate',
+    question: T('Nan ki vil Nemours Jean-Baptiste te fèt?',
+                'Dans quelle ville Nemours Jean-Baptiste est-il né?',
+                'In which city was Nemours Jean-Baptiste born?'),
+    hint: T('Kapital peyi a.', 'Capitale du pays.', 'Capital of the country.'),
+    options: ['Pòtoprens', 'Okap', 'Jakmèl', 'Gonayiv'], correctIndex: 0 },
+
+  { id:'u053', verified:false, category:'klasik',
+    question: T('Ki de enstriman Webert Sicot te konn jwe (prensipal ak sekondè)?',
+                'Quels instruments Webert Sicot jouait-il?',
+                'Which instruments did Webert Sicot play?'),
+    hint: T('Saks + plis.', 'Sax + plus.', 'Sax + more.'),
+    options: ['Saksofòn ak plizyè lòt', 'Pyano sèlman', 'Vyolon sèlman', 'Gita sèlman'], correctIndex: 0 },
+
+  // Sicot Caribbean influence
+  { id:'u054', verified:false, category:'klasik',
+    question: T('Kibò kadans Sicot te vin popilè pami lòt peyi Karayib?',
+                'Où la cadence de Sicot est-elle devenue populaire dans les Caraïbes?',
+                "Where in the Caribbean did Sicot's cadence become popular?"),
+    hint: T('Dominika + Antiy fransè.', 'Dominique + Antilles françaises.', 'Dominica + French Antilles.'),
+    options: ['Dominik, Gwadloup, Matinik', 'Jamayik', 'Kiba', 'Pòtoriko'], correctIndex: 0 },
+
+  // Djakout extras
+  { id:'u055', verified:false, category:'nouvo',
+    question: T('Ki chante asosye ak gwo peryòd albòm Djakout Mizik "Débouble"?',
+                'Quelle chanson est associée à l\'album Djakout "Débouble"?',
+                "Which song is linked to Djakout's 'Débouble' album?"),
+    hint: T('Menm tit ak albòm nan.', 'Même titre que l\'album.', 'Same title as the album.'),
+    options: ['Débouble', 'Abò', 'New York City', 'Nasty Biznis'], correctIndex: 0 },
+
+  // Richard Cavé vs. KAI naming
+  { id:'u056', verified:false, category:'nouvo',
+    question: T('Ki gwoup ki asosye ak chante "Demisyone"?',
+                'Quel groupe est associé à "Demisyone"?',
+                "Which group is linked to 'Demisyone'?"),
+    hint: T('Gwoup Richard Cavé post-Carimi.', 'Groupe de Richard Cavé après Carimi.', "Richard Cavé's post-Carimi group."),
+    options: ['Kaï', 'Carimi', 'Tabou Combo', 'Harmonik'], correctIndex: 0 },
+
+  // Djakout Mizik transform
+  { id:'u057', verified:false, category:'nouvo',
+    question: T('Nan ki ane Djakout #1 te pibliye albòm "Nou Pap Domi Deyo"?',
+                'En quelle année Djakout #1 a-t-il sorti "Nou Pap Domi Deyo"?',
+                "In what year did Djakout #1 release 'Nou Pap Domi Deyo'?"),
+    hint: T('Twa ane apre "Lòd Nan Dezòd".', 'Trois ans après "Lòd Nan Dezòd".', 'Three years after "Lòd Nan Dezòd".'),
+    options: ['2015', '2017', '2019', '2021'], correctIndex: 1 },
+
+  { id:'u058', verified:false, category:'nouvo',
+    question: T('Ki twa ansyen manm Djakout #1 ki te mete tèt ansanm pou kreye EKIP?',
+                'Quels trois anciens de Djakout #1 ont fondé EKIP?',
+                'Which three former Djakout #1 members founded EKIP?'),
+    hint: T('Shabba + 2 lòt.', 'Shabba + 2 autres.', 'Shabba + 2 others.'),
+    options: ['Shabba, Steeve Khé ak Ti Régi', 'Pouchon, Roro ak Mamane', 'Richie, Pipo ak Carlo', 'Arly, Gazzman ak Pipo'], correctIndex: 0 },
+
+  // Nu-Look / Arly extras
+  { id:'u059', verified:false, category:'nouvo',
+    question: T('Nan ki ane Arly Larivière te fèt?',
+                'En quelle année Arly Larivière est-il né?',
+                'In what year was Arly Larivière born?'),
+    hint: T('Kòmansman ane 70 yo.', 'Début des années 70.', 'Early 70s.'),
+    options: ['1968', '1970', '1972', '1975'], correctIndex: 2 },
+
+  // Nu-Look album years
+  { id:'u060', verified:false, category:'nouvo',
+    question: T('Nan ki ane Nu-Look te lanse albòm "Big Mistake"?',
+                'En quelle année Nu-Look a-t-il sorti "Big Mistake"?',
+                "In what year did Nu-Look release 'Big Mistake'?"),
+    hint: T('Premye albòm.', 'Premier album.', 'Debut album.'),
+    options: ['2000', '2002', '2004', '2006'], correctIndex: 1 },
+
+  { id:'u061', verified:false, category:'nouvo',
+    question: T('Nan ki ane Nu-Look te lanse albòm "Still News"?',
+                'En quelle année Nu-Look a-t-il sorti "Still News"?',
+                "In what year did Nu-Look release 'Still News'?"),
+    hint: T('De ane apre "Big Mistake".', 'Deux ans après "Big Mistake".', 'Two years after "Big Mistake".'),
+    options: ['2003', '2004', '2005', '2007'], correctIndex: 2 },
+
+  { id:'u062', verified:false, category:'nouvo',
+    question: T('Nan ki ane Nu-Look te lanse albòm "No Stress"?',
+                'En quelle année Nu-Look a-t-il sorti "No Stress"?',
+                "In what year did Nu-Look release 'No Stress'?"),
+    hint: T('Twa ane apre "My Time".', 'Trois ans après "My Time".', 'Three years after "My Time".'),
+    options: ['2017', '2018', '2019', '2020'], correctIndex: 2 },
+
+  // Djakout album years
+  { id:'u063', verified:false, category:'nouvo',
+    question: T('Nan ki ane Djakout #1 te pibliye "Vin\'n Bat Mwen"?',
+                'En quelle année Djakout #1 a-t-il sorti "Vin\'n Bat Mwen"?',
+                "In what year did Djakout #1 release 'Vin'n Bat Mwen'?"),
+    hint: T('Tri ak "Nou Pap Domi Deyo" ak "Ou Pa Kontan".', 'Avec deux autres sorties.', 'With two other releases.'),
+    options: ['2015', '2017', '2019', '2021'], correctIndex: 1 },
+
+  // T-Vice extra
+  { id:'u064', verified:false, category:'old_school',
+    question: T('Ki frè ki prensipalman responsab vokal, gita ak konpozisyon T-Vice?',
+                'Quel frère est principalement responsable du chant, de la guitare et de la composition?',
+                'Which brother is primarily responsible for vocals, guitar, and composition?'),
+    hint: T('Roberto oswa Reynaldo.', 'Roberto ou Reynaldo.', 'Roberto or Reynaldo.'),
+    options: ['Roberto Martino', 'Reynaldo Martino', 'Robert Martino', 'James Cardozo'], correctIndex: 0 },
+
+  { id:'u065', verified:false, category:'old_school',
+    question: T('Ki frè ki se mayestwo ak klavyeris T-Vice?',
+                'Quel frère est le maestro et claviériste de T-Vice?',
+                "Which brother is T-Vice's maestro and keyboardist?"),
+    hint: T('Pa chante prensipalman.', 'Chante peu.', 'Sings less.'),
+    options: ['Reynaldo Martino', 'Roberto Martino', 'James Cardozo', 'Gérald Kébreau'], correctIndex: 0 },
+
+  // Klass motto
+  { id:'u066', verified:false, category:'nouvo',
+    question: T('Ki eslogan ki te parèt sou prezantasyon albòm Klass "Fè\'l Ak Tout Kè\'w"?',
+                "Quel slogan accompagnait le lancement de l'album Klass?",
+                "What slogan accompanied Klass's album launch?"),
+    hint: T('Fraz ak "Tan Pa\'n".', "Phrase avec 'Tan Pa'n'.", "Phrase with 'Tan Pa'n'."),
+    options: ["Se tan pa'n, moman pa'n", "Nou pap janm sispann", 'Konpa pou tout lavi', 'Nou se wa beton'], correctIndex: 0 },
+
+  // Carimi further
+  { id:'u067', verified:false, category:'atis',
+    question: T('Ki manm Carimi ki te prensipal chantè sou albòm "Nasty Biznis"?',
+                'Quel membre de Carimi était chanteur principal sur "Nasty Biznis"?',
+                "Who was Carimi's lead vocalist on 'Nasty Biznis'?"),
+    hint: T('Fondatè ki te kite 2016.', 'Fondateur parti en 2016.', 'Founder who left in 2016.'),
+    options: ['Mickael Guirand', 'Carlo Vieux', 'Richard Cavé', 'Glenny Benoit'], correctIndex: 0 },
+
+  // Djakout brand
+  { id:'u068', verified:false, category:'nouvo',
+    question: T('Ki moun yo rele "Pouchon", "Ti-Regi" nan Djakout?',
+                'Qui sont "Pouchon" et "Ti-Régi" dans Djakout?',
+                "Who are 'Pouchon' and 'Ti-Régi' in Djakout?"),
+    hint: T('De manm Djakout.', 'Deux membres.', 'Two members.'),
+    options: ['De chantè', 'De mesye', 'Yo pa egziste', 'De pwodiktè'], correctIndex: 0 },
+
+  // Rasin extra
+  { id:'u069', verified:false, category:'rasin',
+    question: T('Ki enstriman tradisyonèl ki enpòtan nan mizik rasin?',
+                'Quel instrument traditionnel est central dans le rasin?',
+                'Which traditional instrument is central to rasin?'),
+    hint: T('Enstriman Vodou.', 'Instrument vodou.', 'Vodou instrument.'),
+    options: ['Tanbou', 'Saksofòn', 'Pyano', 'Twonpèt'], correctIndex: 0 },
+
+  // General
+  { id:'u070', verified:false, category:'kilti',
+    question: T('Ki lang ofisyèl Ayiti?',
+                "Quelles sont les langues officielles d'Haïti?",
+                "What are Haiti's official languages?"),
+    hint: T('De lang.', 'Deux langues.', 'Two languages.'),
+    options: ['Kreyòl ak Fransè', 'Kreyòl sèlman', 'Fransè sèlman', 'Panyòl ak Kreyòl'], correctIndex: 0 },
+
+  // Carnival / Kanaval
+  { id:'u071', verified:false, category:'kilti',
+    question: T('Nan ki vil Kanaval ayisyen pi gran chak ane?',
+                'Dans quelle ville le Carnaval haïtien est-il le plus grand chaque année?',
+                'Which city has the largest Haitian carnival each year?'),
+    hint: T('Kapital.', 'La capitale.', 'The capital.'),
+    options: ['Pòtoprens', 'Jakmèl', 'Okap', 'Les Cayes'], correctIndex: 0 },
+
+  // Boukman Eksperyans + "Vodou Adjae" extra context
+  { id:'u072', verified:false, category:'rasin',
+    question: T('Konbyen manm ki te fonde Boukman Eksperyans an 1978 (fanmi Beaubrun yo)?',
+                "Combien de membres ont fondé Boukman Eksperyans en 1978?",
+                "How many members founded Boukman Eksperyans in 1978?"),
+    hint: T('Plis pase 3.', 'Plus de 3.', 'More than 3.'),
+    options: ['4+ nan fanmi Beaubrun', '2', 'Yon sèl', '10+'], correctIndex: 0 },
+
+  // Alan Cavé songs
+  { id:'u073', verified:false, category:'nouvo',
+    question: T('Nan ki ane Alan Cavé te lanse "Collabo"?',
+                'En quelle année Alan Cavé a-t-il sorti "Collabo"?',
+                "In what year did Alan Cavé release 'Collabo'?"),
+    hint: T('Twa ane apre "Se Pa Pou Dat".', 'Trois ans après "Se Pa Pou Dat".', 'Three years after "Se Pa Pou Dat".'),
+    options: ['2003', '2004', '2006', '2008'], correctIndex: 1 },
+
+  { id:'u074', verified:false, category:'nouvo',
+    question: T('Nan ki ane Alan Cavé te lanse "De La Tête Aux Pieds"?',
+                'En quelle année Alan Cavé a-t-il sorti "De La Tête Aux Pieds"?',
+                "In what year did Alan Cavé release 'De La Tête Aux Pieds'?"),
+    hint: T('Twa ane apre "Collabo".', 'Trois ans après "Collabo".', 'Three years after "Collabo".'),
+    options: ['2006', '2007', '2008', '2010'], correctIndex: 1 },
+
+  // Sweet Micky bio
+  { id:'u075', verified:false, category:'atis',
+    question: T('Nan ki vil Michel Martelly (Sweet Micky) te fèt?',
+                'Dans quelle ville est né Michel Martelly?',
+                'In which city was Michel Martelly born?'),
+    hint: T('Vil sou lanmè nan sidès.', 'Ville côtière au sud-est.', 'Southeastern coastal town.'),
+    options: ['Côtes-de-Fer', 'Pòtoprens', 'Jakmèl', 'Okay'], correctIndex: 0 },
+
+  { id:'u076', verified:false, category:'atis',
+    question: T('Nan ki Eta ameriken Sweet Micky rete plis lè li vwayaje nan USA?',
+                'Dans quel État américain Sweet Micky réside-t-il le plus souvent?',
+                'In which US state does Sweet Micky mostly reside when traveling?'),
+    hint: T('Lwa Mayami.', "L'État de Miami.", "Miami's state."),
+    options: ['Florid', 'New York', 'Georgia', 'Texas'], correctIndex: 0 },
+
+  // Carimi brand
+  { id:'u077', verified:false, category:'atis',
+    question: T('Ki de non moun sanble Carlo Vieux, Richard Cavé, Mickael Guirand nan abreviation "CaRiMi"?',
+                'Comment forme-t-on "CaRiMi" à partir des prénoms?',
+                "How is 'CaRiMi' formed from the first names?"),
+    hint: T('Premye 2 lèt chak moun.', 'Premières 2 lettres de chacun.', 'First 2 letters of each.'),
+    options: ['Ca-Ri-Mi (Carlo, Richard, Mickael)', 'Ca-Ri-Mi (3 ki pa kapab di yon moun)', 'Non siyati yo', 'Ca-Ri-Mi se randomize'], correctIndex: 0 },
+
+  // Les Frères Déjean previous name
+  { id:'u078', verified:false, category:'old_school',
+    question: T('Ki ansyen non Les Frères Déjean te genyen anvan yo chanje a?',
+                'Quel ancien nom Les Frères Déjean portaient-ils?',
+                "What was Les Frères Déjean's earlier name?"),
+    hint: T('Vil Pétion-Ville.', 'Ville de Pétion-Ville.', 'Pétion-Ville.'),
+    options: ['Les Frères de Pétion Ville', 'Les Frères Kreyòl', 'Les Frères Pòtoprens', 'Les Frères Dyaspora'], correctIndex: 0 },
+
+  // Ensemble Aux Calebasses -> Nemours
+  { id:'u079', verified:false, category:'fondate',
+    question: T('Ki moun ki te papa pwòp Ensemble Aux Calebasses?',
+                "Qui a fondé l'Ensemble Aux Calebasses?",
+                'Who founded the Ensemble Aux Calebasses?'),
+    hint: T('Papa konpa.', 'Père du konpa.', 'Father of konpa.'),
+    options: ['Nemours Jean-Baptiste', 'Webert Sicot', 'Coupé Cloué', 'Dadou Pasquet'], correctIndex: 0 },
+
+  // Nemours/Sicot shared band
+  { id:'u080', verified:false, category:'klasik',
+    question: T('Ki moun ki te jwe ansanm nan Conjunto International an 1955?',
+                "Qui jouait ensemble dans le Conjunto International en 1955?",
+                'Who played together in Conjunto International in 1955?'),
+    hint: T('Fondatè konpa + rival li.', 'Fondateur du konpa + son rival.', "Konpa's founder + his rival."),
+    options: ['Nemours Jean-Baptiste ak Webert Sicot', 'Dadou Pasquet ak Shoubou', 'Robert Martino ak Nemours', 'Carlo Vieux ak Richard Cavé'], correctIndex: 0 },
+
+  // Boukman Lolo + wife
+  { id:'u081', verified:false, category:'rasin',
+    question: T('Ki moun ki madanm Lolo nan Boukman Eksperyans ki chante tou?',
+                'Qui est l\'épouse de Lolo, également chanteuse dans Boukman Eksperyans?',
+                "Who is Lolo's wife, also a singer in Boukman Eksperyans?"),
+    hint: T('Non "Manzè".', 'Surnommée "Manzè".', "Nicknamed 'Manzè'."),
+    options: ['Mimerose Beaubrun', 'Marjorie Beaubrun', 'Johanne Dejean', 'Natacha Massillon'], correctIndex: 0 },
+
+  // Instruments of klasik konpa
+  { id:'u082', verified:false, category:'enstriman',
+    question: T('Ki enstriman ki jwe yon wòl enpòtan nan ansyen aranjman konpa?',
+                'Quel instrument joue un rôle important dans les anciens arrangements konpa?',
+                'Which instrument plays a key role in older konpa arrangements?'),
+    hint: T('Enstriman ak klavye.', 'Instrument à clavier.', 'Keyboard instrument.'),
+    options: ['Akòdeyon', 'Vyolon elektrik sèlman', 'Flit', 'Gita klasik sèlman'], correctIndex: 0 },
+
+  // Djakout extras
+  { id:'u083', verified:false, category:'nouvo',
+    question: T('Djakout Mizik enspire kiyès?',
+                "Djakout Mizik s'est inspiré de qui?",
+                'Who inspired Djakout Mizik?'),
+    hint: T('De gwo gwoup klasik.', 'Deux grands classiques.', 'Two classic groups.'),
+    options: ['Tabou Combo ak System Band', 'Carimi ak T-Vice', 'Klass ak Nu-Look', 'Les Frères Déjean ak Magnum'], correctIndex: 0 },
+
+  // T-Vice influences
+  { id:'u084', verified:false, category:'old_school',
+    question: T('Ki enfliyans mizik T-Vice ki enkli tou (diferan ak konpa)?',
+                "Quelles influences musicales T-Vice inclut-il?",
+                "Which musical influences does T-Vice draw on?"),
+    hint: T('Reggae + meringue + rock.', 'Reggae + merengue + rock.', 'Reggae + merengue + rock.'),
+    options: ['Reggae, merengue, flamenco, rock', 'Sèlman konpa', 'Jazz sèlman', 'Classical sèlman'], correctIndex: 0 },
+
+  // Tabou Combo additional
+  { id:'u085', verified:false, category:'old_school',
+    question: T('Ki vil Pòtoprens Tabou Combo te kòmanse (banlye)?',
+                'Dans quelle banlieue de Port-au-Prince Tabou Combo a-t-il commencé?',
+                'In which Port-au-Prince suburb did Tabou Combo start?'),
+    hint: T('Vil ki genyen Carimi anvan.', 'Ville connue des fans.', 'A well-known town.'),
+    options: ['Pétion-Ville', 'Delmas', 'Carrefour', 'Thomassin'], correctIndex: 0 },
+
+  { id:'u086', verified:false, category:'old_school',
+    question: T('Ki premye non Tabou Combo lè yo te kòmanse an 1968?',
+                "Quel était le premier nom de Tabou Combo en 1968?",
+                "What was Tabou Combo's first name in 1968?"),
+    hint: T('Mo panyòl pou "enkoni".', 'Mot espagnol pour "inconnus".', "Spanish for 'unknowns'."),
+    options: ['Los Incognitos', 'Jazz des Jeunes', 'Shleu-Shleu', 'Volo Volo'], correctIndex: 0 },
+
+  // Musical style Tabou Combo
+  { id:'u087', verified:false, category:'old_school',
+    question: T('Ki mizik Tabou Combo melanje yo an ajan prensipal (plis konpa)?',
+                "Quels styles Tabou Combo mélange-t-il avec le konpa?",
+                "What styles does Tabou Combo blend with konpa?"),
+    hint: T('Funk, soukous, rara.', 'Funk, soukous, rara.', 'Funk, soukous, rara.'),
+    options: ['Funk, soukous, rara + kontradans', 'Reggaeton + salsa sèlman', 'Classical sèlman', 'Jazz san mizik lòt'], correctIndex: 0 },
+
+  // Gazzman fondasyon
+  { id:'u088', verified:false, category:'nouvo',
+    question: T('Ki de fondatè Nu-Look te vin ko-lèg (collaborators) an 2000?',
+                "Qui sont les deux cofondateurs de Nu-Look en 2000?",
+                'Who are the two Nu-Look co-founders in 2000?'),
+    hint: T('Arly + Gazzman.', 'Arly + Gazzman.', 'Arly + Gazzman.'),
+    options: ['Arly Larivière ak Gazzman Couleur', 'Arly ak Pipo', 'Gazzman ak Richie', 'Arly ak Richard Cavé'], correctIndex: 0 },
+
+  // Klass connection
+  { id:'u089', verified:false, category:'nouvo',
+    question: T('Ki gwoup Pipo te ale jwe apre Nu-Look?',
+                "Dans quel groupe Pipo a-t-il joué après Nu-Look?",
+                'Which group did Pipo join after Nu-Look?'),
+    hint: T('Twa lèt.', 'Trois lettres.', 'Three letters.'),
+    options: ['Klass', 'T-Vice', 'Carimi', 'Tabou Combo'], correctIndex: 0 },
+
+  // Henri-Pierre + more
+  { id:'u090', verified:false, category:'klasik',
+    question: T('Ki moun ki chante klasik "Back Home... Sweet Home" nan dyaspora?',
+                'Qui a chanté "Back Home... Sweet Home" dans la diaspora?',
+                "Who sang the diaspora classic 'Back Home... Sweet Home'?"),
+    hint: T('Non enterrupt Noël.', "Nom finit par Noël.", 'Surname Noël.'),
+    options: ['Henri-Pierre Noël', 'Coupé Cloué', 'Shoubou', 'Webert Sicot'], correctIndex: 0 },
+
+  // Kompa Love
+  { id:'u091', verified:false, category:'konpa_love',
+    question: T('Kisa Konpa Love mete an avan nan pawòl chante yo?',
+                'Que met en avant le Konpa Love dans ses paroles?',
+                'What does Konpa Love highlight in its lyrics?'),
+    hint: T('Santiman ak koup.', 'Sentiments et couples.', 'Feelings and couples.'),
+    options: ['Lanmou ak relasyon', 'Lagè ak zam', 'Espò', 'Syans'], correctIndex: 0 },
+
+  // Dances
+  { id:'u092', verified:false, category:'kilti',
+    question: T('Ki sa yo rele yon "bal konpa"?',
+                'Que signifie un "bal konpa"?',
+                "What is a 'bal konpa'?"),
+    hint: T('Fèt dans.', 'Soirée dansante.', 'Dance party.'),
+    options: ['Yon fèt kote moun rasanble pou danse sou konpa', 'Yon konkou foutbòl', 'Yon seremoni relijye', 'Yon konferans mizik'], correctIndex: 0 },
+
+  // Nemours sax background
+  { id:'u093', verified:false, category:'fondate',
+    question: T('Ki tèm Nemours te konpoze sou "Ti Carole" (dedikasyon)?',
+                'À qui "Ti Carole" était-elle dédiée?',
+                "Who was 'Ti Carole' dedicated to?"),
+    hint: T('Yon fan ki rele Kouri.', 'Une fan nommée Kouri.', "A fan named Kouri."),
+    options: ['Yon fan Kouri', 'Pwòp pitit Nemours', 'Madanm li', 'Yon amizik'], correctIndex: 0 },
+
+  // Sicot death
+  { id:'u094', verified:false, category:'klasik',
+    question: T('Nan ki ane Webert Sicot te mouri?',
+                'En quelle année Webert Sicot est-il décédé?',
+                'In what year did Webert Sicot die?'),
+    hint: T('Menm ane Nemours.', 'Même année que Nemours.', 'Same year as Nemours.'),
+    options: ['1982', '1985', '1988', '1991'], correctIndex: 1 },
+
+  // Coupé Cloué death
+  { id:'u095', verified:false, category:'klasik',
+    question: T('Nan ki ane Coupé Cloué te mouri?',
+                'En quelle année Coupé Cloué est-il décédé?',
+                'In what year did Coupé Cloué die?'),
+    hint: T('Ane 1998.', '1998.', '1998.'),
+    options: ['1995', '1998', '2001', '2005'], correctIndex: 1 },
 ];
 
 // Resolve a question into a single language (lang: 'kw' | 'fr' | 'en').
 // Shuffle/build logic can then treat questions as plain strings.
+// Carries through the `verified` flag so the UI can tag unverified ones.
 export function localizeQuestion(q, lang) {
   return {
     id: q.id,
@@ -902,6 +1643,7 @@ export function localizeQuestion(q, lang) {
     hint: q.hint[lang] || q.hint.kw,
     options: q.options,
     correctIndex: q.correctIndex,
+    verified: q.verified !== false, // default true unless explicitly false
   };
 }
 

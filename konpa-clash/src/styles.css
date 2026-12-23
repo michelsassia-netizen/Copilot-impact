@@ -2334,3 +2334,19 @@ a:focus-visible {
   gap: 8px;
   flex-wrap: wrap;
 }
+
+/* "To verify" badge for unverified questions */
+.q-unverified-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(165, 42, 58, 0.18);
+  color: var(--red-brt);
+  border: 1px solid var(--red-brt);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}

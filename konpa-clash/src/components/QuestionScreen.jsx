@@ -115,7 +115,14 @@ export function QuestionScreen({
           {segments.map((s, i) => <span key={i} className={`seg ${s}`} />)}
         </div>
 
-        <div className="q-category">🎵 {question.category}</div>
+        <div className="q-category">
+          🎵 {question.category}
+          {!question.verified && (
+            <span className="q-unverified-badge" title={t('q.to_verify_full')}>
+              {t('q.to_verify')}
+            </span>
+          )}
+        </div>
         <p className="q-text">{question.question}</p>
         {question.hint && <p className="q-hint">{question.hint}</p>}
 
