@@ -26,10 +26,10 @@ export function HomeScreen({ onStart, onAbout, user, isGuest, onSignIn, onSignOu
         <div className="home-hero">
           <TanbouRays />
           <div className="wordmark">
-            <div className="wordmark-konpa">KONPA</div>
+            <div className="wordmark-konpa">konpa</div>
             <div className="wordmark-clash-row">
               <span className="wordmark-clash-dash" aria-hidden="true" />
-              <span className="wordmark-clash">CLASH</span>
+              <span className="wordmark-clash">clash</span>
               <span className="wordmark-clash-dash" aria-hidden="true" />
             </div>
             <div className="wordmark-tagline">Aprann · Jwe · Selebre</div>

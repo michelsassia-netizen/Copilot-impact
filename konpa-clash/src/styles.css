@@ -1519,40 +1519,57 @@ a:focus-visible {
 /* Refined wordmark — tighter, more editorial */
 .wordmark-konpa {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 68px;
-  color: var(--navy);
-  letter-spacing: -2px;
-  line-height: 0.88;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 82px;
+  color: var(--gold);
+  letter-spacing: -3px;
+  line-height: 0.85;
+  text-transform: none;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   text-shadow: 0 1px 0 rgba(160, 124, 59, 0.08);
 }
 
 .wordmark-clash {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 32px;
+  font-weight: 400;
+  font-size: 18px;
   color: var(--red);
-  letter-spacing: 12px;
-  text-transform: none;
+  letter-spacing: 10px;
+  text-transform: lowercase;
   font-style: italic;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  padding-left: 10px;
 }
 
 .wordmark-clash-dash {
   background: linear-gradient(90deg, transparent, var(--gold-deep) 40%, var(--gold) 70%, transparent);
-  height: 1.5px;
-  width: 42px;
+  height: 1px;
+  width: 36px;
   border-radius: 1px;
 }
 
 .wordmark-tagline {
   font-family: var(--font-label);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 10px;
-  letter-spacing: 5px;
+  letter-spacing: 6px;
   color: var(--muted-cream);
   text-transform: uppercase;
-  margin-top: 16px;
-  opacity: 0.85;
+  margin-top: 18px;
+  opacity: 0.75;
+}
+
+.tanbou-rays {
+  width: 72px;
+  height: 72px;
+  color: var(--gold-deep);
+  margin: 0 auto 10px;
+  display: block;
 }
 
 /* Hairline gold divider helper */
