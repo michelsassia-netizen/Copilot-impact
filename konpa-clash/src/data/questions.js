@@ -805,6 +805,91 @@ export const VERIFIED_QUESTIONS = [
     hint: T('Non ki enkli mo "Posse".', 'Un nom avec "Posse".', 'A name including "Posse".'),
     options: ['King Posse', 'Nu-Look', 'Harmonik', 'Klass'],
     correctIndex: 0 },
+
+  // ---- Third verification pass: Sweet Micky + Alan Cavé Wikipedia pages ----
+  { id:'q98', category:'atis',
+    question: T('Ki vre non chantè konpa yo rele "Sweet Micky"?',
+                'Quel est le vrai nom du chanteur konpa surnommé "Sweet Micky"?',
+                "What is the real name of the konpa singer 'Sweet Micky'?"),
+    hint: T('Li te vin Prezidan Ayiti an 2011.', 'Il est devenu Président d\'Haïti en 2011.', 'He became President of Haiti in 2011.'),
+    options: ['Michel Martelly', 'Wyclef Jean', 'Alan Cavé', 'Roody Roodboy'],
+    correctIndex: 0 },
+
+  { id:'q99', category:'atis',
+    question: T('Nan ki ane Sweet Micky (Michel Martelly) te vin Prezidan Ayiti?',
+                'En quelle année Sweet Micky (Michel Martelly) est-il devenu Président d\'Haïti?',
+                'In what year did Sweet Micky (Michel Martelly) become President of Haiti?'),
+    hint: T('Apre gwo tranblemandetè a.', 'Après le grand tremblement de terre.', 'After the major earthquake.'),
+    options: ['2008', '2010', '2011', '2013'],
+    correctIndex: 2 },
+
+  { id:'q100', category:'atis',
+    question: T('Nan ki ane Michel Martelly te fèt?',
+                'En quelle année Michel Martelly est-il né?',
+                'In what year was Michel Martelly born?'),
+    hint: T('Kòmansman ane 1960 yo.', 'Début des années 1960.', 'Early 1960s.'),
+    options: ['1958', '1961', '1965', '1968'],
+    correctIndex: 1 },
+
+  { id:'q101', category:'atis',
+    question: T('Ki vre non chantè Zin yo rele "Alan Cavé"?',
+                'Quel est le vrai nom du chanteur de Zin surnommé "Alan Cavé"?',
+                "What is the real name of Zin's singer known as 'Alan Cavé'?"),
+    hint: T('Premye non li se Georges.', 'Son prénom est Georges.', 'His first name is Georges.'),
+    options: ['Georges Alan Cavé', 'Alain Cavé', 'Alex Cavé', 'Alain Henry'],
+    correctIndex: 0 },
+
+  { id:'q102', category:'atis',
+    question: T('Nan ki vil Alan Cavé te fèt?',
+                'Dans quelle ville Alan Cavé est-il né?',
+                'In which city was Alan Cavé born?'),
+    hint: T('Vil ki pa Ayiti men nan dyaspora a.', 'Une ville hors d\'Haïti, en diaspora.', 'A city outside Haiti, in the diaspora.'),
+    options: ['New York City', 'Miami', 'Boston', 'Monreyal'],
+    correctIndex: 0 },
+
+  { id:'q103', category:'atis',
+    question: T('Ki non papa Alan Cavé ki se yon powèt ak ekriven?',
+                'Quel est le nom du père d\'Alan Cavé, poète et écrivain?',
+                "What is the name of Alan Cavé's father, a poet and writer?"),
+    hint: T('Menm non fanmi Cavé.', 'Même nom de famille Cavé.', 'Same Cavé surname.'),
+    options: ['Syto Cavé', 'Robert Cavé', 'Richard Cavé', 'Daniel Cavé'],
+    correctIndex: 0 },
+
+  { id:'q104', category:'old_school',
+    question: T('Nan ki ane gwoup Zin te lanse premye albòm yo "O Pa"?',
+                'En quelle année Zin a-t-il sorti son premier album "O Pa"?',
+                'In what year did Zin release their debut album "O Pa"?'),
+    hint: T('Fen ane 1980 yo.', 'Fin des années 1980.', 'Late 1980s.'),
+    options: ['1986', '1989', '1992', '1995'],
+    correctIndex: 1 },
+
+  { id:'q105', category:'atis',
+    question: T('Nan ki ane Alan Cavé te lanse premye albòm solo li "Se Pa Pou Dat"?',
+                'En quelle année Alan Cavé a-t-il sorti son premier album solo "Se Pa Pou Dat"?',
+                'In what year did Alan Cavé release his debut solo album "Se Pa Pou Dat"?'),
+    hint: T('Kòmansman nouvo milenè a.', 'Début du nouveau millénaire.', 'Start of the new millennium.'),
+    options: ['1998', '2001', '2004', '2007'],
+    correctIndex: 1 },
+
+  // ---- High-confidence training knowledge (confidence: H) ----
+  // Facts I know from training but weren't verified via live fetch in this
+  // session. Flagging here so Sassia can promote to verified after a
+  // specialist check if desired.
+  { id:'q106', category:'atis', // confidence: H (The Fugees is extremely well-documented)
+    question: T('Ki atis ayisyen-ameriken ki te genyen plizyè Grammy e ki te nan gwoup Fugees?',
+                'Quel artiste haïtiano-américain, membre des Fugees, a remporté plusieurs Grammy?',
+                'Which Haitian-American artist, a member of The Fugees, won multiple Grammys?'),
+    hint: T('Non li kòmanse ak W.', 'Son nom commence par W.', 'His name starts with W.'),
+    options: ['Wyclef Jean', 'Pras Michel', 'Jason Derulo', 'Jean Grae'],
+    correctIndex: 0 },
+
+  { id:'q107', category:'kilti', // confidence: H (basic Haiti independence history)
+    question: T('Nan ki ane Ayiti te pwoklame endepandans li?',
+                'En quelle année Haïti a-t-elle proclamé son indépendance?',
+                'In what year did Haiti declare its independence?'),
+    hint: T('Premye peyi nwa endepandan nan mond lan.', 'Première nation noire indépendante au monde.', 'First independent Black nation in the world.'),
+    options: ['1791', '1804', '1820', '1844'],
+    correctIndex: 1 },
 ];
 
 // Resolve a question into a single language (lang: 'kw' | 'fr' | 'en').
