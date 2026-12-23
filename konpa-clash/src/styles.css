@@ -9,10 +9,11 @@
  */
 
 :root {
-  /* Warm ivory paper, less orange than before */
-  --cream: #f5efe0;
-  --cream-2: #e8ddc3;
-  --paper-tint: #ede4cc;
+  /* Aged parchment — darker warm tan with more vintage depth */
+  --cream: #e8dcbc;
+  --cream-2: #d8c89e;
+  --paper-tint: #d8c89e;
+  --paper-deep: #c6b48a;
 
   /* Midnight — pulls toward black for a richer dark surface */
   --navy: #0a0e1f;
@@ -20,25 +21,26 @@
   --ink: #050609;
   --charcoal: #16161c;
 
-  /* Champagne gold — less yellow, more antique */
-  --gold: #c9a362;
-  --gold-deep: #a07c3b;
-  --gold-hi: #e5cf99;
+  /* Champagne gold — warmer, more antique */
+  --gold: #a07842;
+  --gold-deep: #7d5a2a;
+  --gold-hi: #c99b5f;
   --platinum: #d4cfbe;
 
-  /* Burgundy / wine — refined, not firetruck */
+  /* Burgundy / wine */
   --red: #7d2030;
   --red-brt: #a52a3a;
 
-  /* Deep drapo blue accent (used sparingly) */
+  /* Deep drapo blue accent */
   --blue: #0e1b42;
 
   --cream-text: #f3ead6;
   --muted: #7a8099;
-  --muted-cream: #8c7d60;
+  --muted-cream: #6e5a30;
   --green: #2f8b5a;
 
   --font-display: 'Fraunces', 'Georgia', serif;
+  --font-script: 'Playball', 'Fraunces', cursive;
   --font-label: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Space Grotesk', system-ui, sans-serif;
 
@@ -1505,33 +1507,44 @@ a:focus-visible {
  * PREMIUM REFINEMENTS
  * ====================== */
 
-/* Subtle paper grain on cream surfaces — very low opacity speckle */
+/* Subtle paper grain on cream surfaces — heavier for aged parchment feel */
 .app.surface-light::before {
   background-image:
-    radial-gradient(ellipse 40% 30% at 8% 22%, rgba(10, 14, 31, 0.04), transparent 60%),
-    radial-gradient(ellipse 40% 30% at 92% 22%, rgba(10, 14, 31, 0.04), transparent 60%),
-    radial-gradient(circle at 15% 40%, rgba(160, 124, 59, 0.025) 0 1px, transparent 2px),
-    radial-gradient(circle at 75% 60%, rgba(160, 124, 59, 0.03) 0 1px, transparent 2px),
-    radial-gradient(circle at 40% 80%, rgba(160, 124, 59, 0.025) 0 1px, transparent 2px),
-    radial-gradient(circle at 60% 15%, rgba(160, 124, 59, 0.02) 0 1px, transparent 2px);
+    radial-gradient(ellipse 60% 40% at 8% 18%, rgba(90, 63, 28, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 92% 18%, rgba(90, 63, 28, 0.1), transparent 60%),
+    radial-gradient(ellipse 40% 30% at 20% 92%, rgba(125, 32, 48, 0.08), transparent 60%),
+    radial-gradient(ellipse 40% 30% at 85% 92%, rgba(14, 27, 66, 0.08), transparent 60%),
+    radial-gradient(circle at 15% 40%, rgba(90, 63, 28, 0.08) 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 60%, rgba(90, 63, 28, 0.08) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(90, 63, 28, 0.07) 0 1px, transparent 2px),
+    radial-gradient(circle at 60% 15%, rgba(90, 63, 28, 0.06) 0 1px, transparent 2px),
+    radial-gradient(circle at 25% 20%, rgba(90, 63, 28, 0.05) 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 40%, rgba(90, 63, 28, 0.06) 0 1px, transparent 2px);
+}
+
+/* Aged vignette overlay for extra vintage depth */
+.app.surface-light::after {
+  background-image:
+    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(90, 63, 28, 0.08) 85%, rgba(50, 35, 15, 0.14) 100%),
+    radial-gradient(circle at 20% 15%, rgba(201, 155, 95, 0.06), transparent 50%),
+    radial-gradient(circle at 80% 85%, rgba(125, 32, 48, 0.04), transparent 50%);
 }
 
 /* Refined wordmark — tighter, more editorial */
 .wordmark-konpa {
-  font-family: var(--font-display);
+  font-family: var(--font-script);
   font-weight: 400;
-  font-style: italic;
-  font-size: 82px;
-  color: var(--gold);
-  letter-spacing: -3px;
-  line-height: 0.85;
+  font-style: normal;
+  font-size: 88px;
+  color: var(--gold-deep);
+  letter-spacing: -1px;
+  line-height: 0.9;
   text-transform: none;
-  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
-  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  background: linear-gradient(180deg, #a07842 0%, #7d5a2a 60%, #5a3f1c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 1px 0 rgba(160, 124, 59, 0.08);
+  text-shadow: 0 2px 0 rgba(90, 63, 28, 0.08);
 }
 
 .wordmark-clash {
@@ -1556,20 +1569,16 @@ a:focus-visible {
 .wordmark-tagline {
   font-family: var(--font-label);
   font-weight: 500;
-  font-size: 10px;
-  letter-spacing: 6px;
+  font-size: 11px;
+  letter-spacing: 7px;
   color: var(--muted-cream);
   text-transform: uppercase;
-  margin-top: 18px;
-  opacity: 0.75;
+  margin-top: 14px;
+  opacity: 0.9;
 }
 
 .tanbou-rays {
-  width: 72px;
-  height: 72px;
-  color: var(--gold-deep);
-  margin: 0 auto 10px;
-  display: block;
+  display: none;
 }
 
 /* Hairline gold divider helper */
@@ -1903,10 +1912,14 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(5, 8, 22, 0.55) 85%),
-    linear-gradient(180deg, rgba(5, 8, 22, 0.3) 0%, transparent 25%, transparent 70%, rgba(5, 8, 22, 0.55) 100%);
+    radial-gradient(ellipse at 50% 55%, transparent 30%, rgba(70, 45, 20, 0.5) 85%, rgba(30, 20, 10, 0.7) 100%),
+    linear-gradient(180deg, rgba(5, 8, 22, 0.35) 0%, transparent 25%, transparent 70%, rgba(5, 8, 22, 0.55) 100%);
   pointer-events: none;
   mix-blend-mode: multiply;
+}
+/* Sepia warmth on the photo itself */
+.album-img {
+  filter: saturate(0.82) contrast(1.08) brightness(0.88) sepia(0.12);
 }
 .album-placeholder {
   position: absolute;
