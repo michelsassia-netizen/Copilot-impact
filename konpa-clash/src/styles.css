@@ -2,24 +2,41 @@
  * Two surface styles used together:
  *   Light (cream paper): home, reward screens
  *   Dark  (deep navy):    question screen, later leaderboard/profile/shop
+ * ---
+ * Premium pass — color palette tuned toward champagne, burgundy, and
+ * midnight instead of yellow-gold / bright-red / navy for a more
+ * refined, vintage-sleeve feel.
  */
 
 :root {
-  --cream: #f3ead6;
-  --cream-2: #e9dcc0;
-  --paper-tint: #efe6cf;
-  --navy: #0f1b3d;
-  --navy-2: #16244d;
-  --ink: #0a1024;
-  --gold: #e8b74a;
-  --gold-deep: #c8952f;
-  --red: #b0202f;
-  --red-brt: #d6303f;
-  --blue: #12235e;
+  /* Warm ivory paper, less orange than before */
+  --cream: #f5efe0;
+  --cream-2: #e8ddc3;
+  --paper-tint: #ede4cc;
+
+  /* Midnight — pulls toward black for a richer dark surface */
+  --navy: #0a0e1f;
+  --navy-2: #141830;
+  --ink: #050609;
+  --charcoal: #16161c;
+
+  /* Champagne gold — less yellow, more antique */
+  --gold: #c9a362;
+  --gold-deep: #a07c3b;
+  --gold-hi: #e5cf99;
+  --platinum: #d4cfbe;
+
+  /* Burgundy / wine — refined, not firetruck */
+  --red: #7d2030;
+  --red-brt: #a52a3a;
+
+  /* Deep drapo blue accent (used sparingly) */
+  --blue: #0e1b42;
+
   --cream-text: #f3ead6;
-  --muted: #8a93b0;
-  --muted-cream: #7c6f57;
-  --green: #2fa969;
+  --muted: #7a8099;
+  --muted-cream: #8c7d60;
+  --green: #2f8b5a;
 
   --font-display: 'Fraunces', 'Georgia', serif;
   --font-label: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -1485,8 +1502,285 @@ a:focus-visible {
 }
 
 /* ======================
- * POLISH LAYER (visual refinements)
+ * PREMIUM REFINEMENTS
  * ====================== */
+
+/* Subtle paper grain on cream surfaces — very low opacity speckle */
+.app.surface-light::before {
+  background-image:
+    radial-gradient(ellipse 40% 30% at 8% 22%, rgba(10, 14, 31, 0.04), transparent 60%),
+    radial-gradient(ellipse 40% 30% at 92% 22%, rgba(10, 14, 31, 0.04), transparent 60%),
+    radial-gradient(circle at 15% 40%, rgba(160, 124, 59, 0.025) 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 60%, rgba(160, 124, 59, 0.03) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(160, 124, 59, 0.025) 0 1px, transparent 2px),
+    radial-gradient(circle at 60% 15%, rgba(160, 124, 59, 0.02) 0 1px, transparent 2px);
+}
+
+/* Refined wordmark — tighter, more editorial */
+.wordmark-konpa {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 68px;
+  color: var(--navy);
+  letter-spacing: -2px;
+  line-height: 0.88;
+  text-shadow: 0 1px 0 rgba(160, 124, 59, 0.08);
+}
+
+.wordmark-clash {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--red);
+  letter-spacing: 12px;
+  text-transform: none;
+  font-style: italic;
+}
+
+.wordmark-clash-dash {
+  background: linear-gradient(90deg, transparent, var(--gold-deep) 40%, var(--gold) 70%, transparent);
+  height: 1.5px;
+  width: 42px;
+  border-radius: 1px;
+}
+
+.wordmark-tagline {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--muted-cream);
+  text-transform: uppercase;
+  margin-top: 16px;
+  opacity: 0.85;
+}
+
+/* Hairline gold divider helper */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep) 20%, var(--gold-deep) 80%, transparent);
+  opacity: 0.5;
+  margin: 10px 0;
+}
+
+/* Refined CTAs — thinner borders, tighter letterspace, silkier shadow */
+.cta {
+  padding: 15px 20px;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  font-weight: 800;
+  border-radius: 999px;
+}
+.cta-primary {
+  background: linear-gradient(180deg, #11162d 0%, var(--navy) 100%);
+  color: var(--gold-hi);
+  border: 1px solid var(--gold-deep);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 10px 24px rgba(10, 14, 31, 0.22),
+    0 2px 6px rgba(10, 14, 31, 0.18);
+}
+.cta-primary:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 14px 30px rgba(201, 163, 98, 0.22),
+    0 2px 6px rgba(10, 14, 31, 0.2);
+}
+.cta-primary:active {
+  transform: translateY(1px);
+}
+.cta-secondary {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--gold-deep);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+}
+.cta-secondary:hover {
+  background: rgba(201, 163, 98, 0.06);
+}
+
+/* Tab bar: thinner, more restrained */
+.tabbar {
+  background: linear-gradient(180deg, #06070f 0%, var(--navy) 100%);
+  border-top: 1px solid rgba(201, 163, 98, 0.22);
+  box-shadow: 0 -2px 20px rgba(10, 14, 31, 0.35);
+}
+.tabbar .tab.active {
+  color: var(--gold);
+  background: transparent;
+  position: relative;
+}
+.tabbar .tab.active::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 2px;
+}
+.tabbar .tab-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* Coin pill gets a more antique metallic look */
+.coin-pill {
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-deep));
+  color: #2a1a06;
+  border: 1px solid rgba(160, 124, 59, 0.6);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.15) inset,
+    0 2px 6px rgba(201, 163, 98, 0.25);
+}
+
+/* Question text refined */
+.q-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+  color: var(--cream-text);
+}
+
+/* Category label — subtler red */
+.q-category {
+  color: var(--red-brt);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* Answer rows — thinner border, more negative space */
+.answer {
+  background: rgba(201, 163, 98, 0.03);
+  border: 1px solid rgba(201, 163, 98, 0.22);
+  padding: 15px 16px;
+  border-radius: 10px;
+}
+.answer:hover:not(:disabled):not(.right):not(.wrong):not(.dim) {
+  background: rgba(201, 163, 98, 0.07);
+  border-color: rgba(201, 163, 98, 0.45);
+}
+.answer .letter {
+  background: transparent;
+  border: 1px solid rgba(201, 163, 98, 0.5);
+  color: var(--gold);
+  font-weight: 700;
+}
+.answer.right {
+  background: rgba(47, 139, 90, 0.14);
+  border-color: var(--green);
+}
+.answer.wrong {
+  background: rgba(165, 42, 58, 0.14);
+  border-color: var(--red-brt);
+}
+
+/* Segmented progress — thinner, more refined */
+.segmented .seg {
+  height: 4px;
+  background: rgba(201, 163, 98, 0.12);
+}
+.segmented .seg.done {
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+}
+.segmented .seg.current {
+  background: linear-gradient(90deg, var(--gold-deep) 50%, rgba(201, 163, 98, 0.12) 50%);
+}
+
+/* Profile card — deeper, more luxurious gradient (burgundy + midnight) */
+.profile-card {
+  background: linear-gradient(145deg, #1a0f24 0%, #2d0f1d 55%, #08050e 100%);
+  box-shadow:
+    0 20px 40px rgba(10, 14, 31, 0.25),
+    inset 0 1px 0 rgba(201, 163, 98, 0.2);
+  border: 1px solid rgba(201, 163, 98, 0.3);
+}
+
+/* Album frame — deeper + more theatrical */
+.album-frame {
+  background: linear-gradient(145deg, #040610 0%, #0a0b18 55%, #020306 100%);
+  box-shadow:
+    0 28px 60px rgba(4, 6, 16, 0.6),
+    0 14px 36px rgba(10, 14, 31, 0.4),
+    inset 0 0 0 1px var(--gold-deep),
+    inset 0 0 0 4px rgba(201, 163, 98, 0.18),
+    inset 0 0 0 5px var(--gold-deep),
+    inset 0 0 70px rgba(0, 0, 0, 0.6);
+}
+.album-corner {
+  color: var(--gold);
+  font-size: 14px;
+  opacity: 0.85;
+  text-shadow: 0 0 8px rgba(201, 163, 98, 0.5);
+}
+
+/* Sponsor band — refined serif-style label */
+.sponsor-band .band-label {
+  letter-spacing: 3px;
+  font-size: 9px;
+  opacity: 0.75;
+}
+.sponsor-band .band-inner {
+  background: linear-gradient(180deg, #050609, #0a0e1f);
+  border-top: 1px solid rgba(201, 163, 98, 0.15);
+}
+
+/* Reward title — a touch more refined */
+.reward-title {
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -1px;
+}
+
+/* XP bar refined */
+.xp-bar-fill {
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold) 50%, var(--gold-hi));
+}
+
+/* Final verdict — thinner, more editorial */
+.final-verdict {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 1.5px;
+}
+.final-verdict.win {
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold-deep));
+  color: #2a1a06;
+}
+
+/* Settled block — thin gold hairline */
+.settled {
+  background: transparent;
+  border: 1px solid rgba(201, 163, 98, 0.35);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.settled-row + .settled-row {
+  border-top: 1px solid rgba(201, 163, 98, 0.18);
+}
+
+/* Softer card shadow */
+.card,
+.profile-card,
+.couple-placeholder {
+  box-shadow:
+    0 2px 6px rgba(10, 14, 31, 0.05),
+    0 12px 36px rgba(10, 14, 31, 0.1);
+}
+
+/* Softer refined fade-in */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
 /* Page fade-in on mount */
 .fade-in {
