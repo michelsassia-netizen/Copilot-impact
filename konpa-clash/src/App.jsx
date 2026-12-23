@@ -5,7 +5,7 @@
 
 import { useState, useCallback } from 'react';
 import { useAuth } from './hooks/useAuth.js';
-import { useT } from './lib/i18n.jsx';
+import { useT, useLang } from './lib/i18n.jsx';
 import { buildMatchQuestions } from './data/questions.js';
 import { pickOpponent, rollOpponentScore } from './data/opponents.js';
 import { completeMatch } from './lib/game.js';
@@ -24,8 +24,8 @@ const MATCH_LEN = 10;
 const CORRECT_PWEN = 100;
 const GUEST_KEY = 'konpa_clash_guest';
 
-function newMatch() {
-  const qs = buildMatchQuestions(MATCH_LEN);
+function newMatch(lang) {
+  const qs = buildMatchQuestions(MATCH_LEN, lang);
   return {
     questions: qs,
     opponent: pickOpponent(),
@@ -34,12 +34,13 @@ function newMatch() {
     results: [],
     lastOutcome: null,
     totalPwen: 0,
-    settled: null, // stats after complete_match runs
+    settled: null,
   };
 }
 
 export default function App() {
   const t = useT();
+  const { lang } = useLang();
   const { session, user, loading, enabled: supabaseEnabled, signOut } = useAuth();
   const [guestMode, setGuestMode] = useState(
     () => typeof window !== 'undefined' && localStorage.getItem(GUEST_KEY) === '1'
@@ -51,10 +52,10 @@ export default function App() {
   const [statsRefresh, setStatsRefresh] = useState(0);
 
   const startMatch = useCallback(() => {
-    setMatch(newMatch());
+    setMatch(newMatch(lang));
     setTab('home');
     setPhase('question');
-  }, []);
+  }, [lang]);
 
   const handleAnswered = useCallback((outcome) => {
     setMatch((prev) => {
