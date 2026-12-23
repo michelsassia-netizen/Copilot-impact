@@ -15,6 +15,7 @@ import { ResultScreen } from './components/ResultScreen.jsx';
 import { LoginScreen } from './components/LoginScreen.jsx';
 import { ProfileScreen } from './components/ProfileScreen.jsx';
 import { ComingSoonScreen } from './components/ComingSoonScreen.jsx';
+import { LeaderboardScreen } from './components/LeaderboardScreen.jsx';
 import { TabBar } from './components/TabBar.jsx';
 import { HERO_ARTIST_DATA_URI } from './assets/heroArtist.js';
 
@@ -211,12 +212,7 @@ export default function App() {
     );
   } else if (tab === 'lide') {
     content = (
-      <ComingSoonScreen
-        icon="🏆"
-        title="LIDÈ"
-        phase="Phase 4"
-        blurb="Klasman Mondyal · Zanmi · Ayiti — ap vini pou ou wè kiyès ki chanpyon semèn nan."
-      />
+      <LeaderboardScreen user={user} isGuest={isGuest} />
     );
   } else if (tab === 'boutik') {
     content = (

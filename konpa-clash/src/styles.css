@@ -2147,3 +2147,150 @@ a:focus-visible {
   .wordmark-clash { font-size: 28px; letter-spacing: 6px; }
   .q-text { font-size: 22px; }
 }
+
+/* ======================
+ * LIDÈ (Leaderboard) — Phase 4
+ * ====================== */
+.lide {
+  position: relative;
+  z-index: 1;
+  padding: 18px 16px 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lide-top { text-align: center; padding-bottom: 6px; }
+.lide-crown { font-size: 34px; line-height: 1; }
+.lide-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 36px;
+  letter-spacing: 4px;
+  margin: 4px 0 2px;
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.lide-season {
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--muted-cream);
+  text-transform: uppercase;
+}
+.lide-season strong { color: var(--red); font-weight: 800; }
+
+.lide-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  background: var(--paper-tint);
+  border: 1px solid rgba(160, 124, 59, 0.2);
+  border-radius: 12px;
+}
+.lide-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  border-radius: 10px;
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted-cream);
+  background: transparent;
+  text-transform: uppercase;
+  transition: background 0.15s, color 0.15s;
+}
+.lide-tab.active {
+  background: linear-gradient(180deg, #11162d, var(--navy));
+  color: var(--gold-hi);
+  box-shadow: 0 1px 0 rgba(160, 124, 59, 0.35) inset;
+}
+
+.lide-list { display: flex; flex-direction: column; gap: 4px; }
+.lide-row {
+  display: grid;
+  grid-template-columns: 32px 42px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--paper-tint);
+  border: 1px solid rgba(160, 124, 59, 0.15);
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+.lide-row.me {
+  background: linear-gradient(180deg, rgba(125, 32, 48, 0.08), rgba(125, 32, 48, 0.04));
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px rgba(125, 32, 48, 0.3), 0 2px 8px rgba(125, 32, 48, 0.15);
+}
+.lide-rank {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gold-deep);
+  text-align: center;
+}
+.lide-row.me .lide-rank { color: var(--red); }
+.lide-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  color: #2a1a06;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  border: 1px solid rgba(90, 63, 28, 0.3);
+}
+.lide-id { min-width: 0; }
+.lide-name {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lide-flag { font-size: 11px; margin-left: 2px; }
+.lide-sub {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted-cream);
+  margin-top: 1px;
+}
+.lide-wins {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--navy);
+}
+.lide-divider {
+  text-align: center;
+  color: var(--muted-cream);
+  letter-spacing: 4px;
+  padding: 4px 0;
+  font-size: 12px;
+}
+.lide-more { margin-top: 4px; }
+.lide-loading, .lide-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted-cream);
+  font-size: 13px;
+}
+.lide-empty p { margin-bottom: 4px; }
+.lide-empty-sub { opacity: 0.8; font-size: 12px; }
