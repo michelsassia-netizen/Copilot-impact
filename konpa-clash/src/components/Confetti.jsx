@@ -1,38 +1,53 @@
-// Decorative confetti scatter along the top of the reward screen.
+// Animated confetti burst. Renders a fixed-position layer of ~24 pieces
+// that drop + rotate using CSS animations. Each piece gets a randomized
+// start x/delay/duration to feel organic. One-shot per mount.
 
-const PIECES = [
-  { x: 10, y: 30, r: -22, w: 8,  h: 12, c: '#e8b74a' },
-  { x: 25, y: 60, r: 15,  w: 6,  h: 10, c: '#b0202f' },
-  { x: 42, y: 20, r: -8,  w: 10, h: 6,  c: '#12235e' },
-  { x: 58, y: 80, r: 30,  w: 8,  h: 10, c: '#e8b74a' },
-  { x: 74, y: 40, r: -30, w: 6,  h: 8,  c: '#b0202f' },
-  { x: 88, y: 90, r: 12,  w: 10, h: 8,  c: '#e8b74a' },
-  { x: 18, y: 130, r: 20, w: 6, h: 6, c: '#12235e' },
-  { x: 82, y: 150, r: -18, w: 8, h: 6, c: '#e8b74a' },
-  { x: 8,  y: 175, r: 6,  w: 6, h: 10, c: '#b0202f' },
-  { x: 92, y: 210, r: -10, w: 10, h: 4, c: '#e8b74a' },
-  { x: 50, y: 200, r: 25, w: 6, h: 6, c: '#12235e' },
-  { x: 35, y: 240, r: -6, w: 8, h: 6, c: '#b0202f' },
-];
+const COLORS = ['#e8b74a', '#b0202f', '#12235e', '#2fa969', '#d6303f', '#c8952f'];
+const SHAPES = ['sq', 'rect', 'tri'];
 
-export function Confetti() {
+function makePieces(seed) {
+  const pieces = [];
+  // Deterministic-ish from seed so React doesn't jitter between renders
+  let s = seed;
+  const rnd = () => {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+  for (let i = 0; i < 28; i++) {
+    pieces.push({
+      x: rnd() * 100,
+      dx: (rnd() - 0.5) * 60,
+      delay: rnd() * 350,
+      dur: 1600 + rnd() * 1800,
+      rot: Math.floor(rnd() * 720 - 360),
+      size: 6 + Math.floor(rnd() * 10),
+      color: COLORS[Math.floor(rnd() * COLORS.length)],
+      shape: SHAPES[Math.floor(rnd() * SHAPES.length)],
+    });
+  }
+  return pieces;
+}
+
+export function Confetti({ seed = 1, full = false }) {
+  const pieces = makePieces(seed);
   return (
-    <div className="confetti" aria-hidden="true">
-      <svg width="100%" height="100%" viewBox="0 0 100 260" preserveAspectRatio="none">
-        {PIECES.map((p, i) => (
-          <rect
-            key={i}
-            x={p.x}
-            y={p.y}
-            width={p.w}
-            height={p.h}
-            rx="1"
-            fill={p.c}
-            transform={`rotate(${p.r} ${p.x + p.w / 2} ${p.y + p.h / 2})`}
-            opacity="0.9"
-          />
-        ))}
-      </svg>
+    <div className={`confetti-burst ${full ? 'full' : ''}`} aria-hidden="true">
+      {pieces.map((p, i) => (
+        <span
+          key={i}
+          className={`cp cp-${p.shape}`}
+          style={{
+            left: `${p.x}%`,
+            background: p.color,
+            width: p.shape === 'rect' ? `${p.size * 1.6}px` : `${p.size}px`,
+            height: `${p.size}px`,
+            animationDelay: `${p.delay}ms`,
+            animationDuration: `${p.dur}ms`,
+            '--dx': `${p.dx}px`,
+            '--rot': `${p.rot}deg`,
+          }}
+        />
+      ))}
     </div>
   );
 }

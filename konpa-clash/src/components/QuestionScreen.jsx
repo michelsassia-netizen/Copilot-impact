@@ -7,6 +7,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { PowerUps } from './PowerUps.jsx';
 import { Timer } from './Timer.jsx';
+import { Confetti } from './Confetti.jsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const QUESTION_TIME = 15;
@@ -22,8 +23,9 @@ export function QuestionScreen({
   const [selected, setSelected] = useState(null);
   const [locked, setLocked] = useState(false);
   const [seconds, setSeconds] = useState(QUESTION_TIME);
-  const [used, setUsed] = useState({}); // per-match, persists across questions via parent later
-  const [hidden, setHidden] = useState([]); // 50/50 removes two wrongs
+  const [used, setUsed] = useState({});
+  const [hidden, setHidden] = useState([]);
+  const [burst, setBurst] = useState(false);
   const tick = useRef(null);
 
   // Reset per-question state when the question changes
@@ -32,6 +34,7 @@ export function QuestionScreen({
     setLocked(false);
     setSeconds(QUESTION_TIME);
     setHidden([]);
+    setBurst(false);
   }, [question.id]);
 
   // Countdown
@@ -62,6 +65,7 @@ export function QuestionScreen({
     setSelected(i);
     setLocked(true);
     clearInterval(tick.current);
+    if (isRight) setBurst(true);
     setTimeout(() => onAnswered({ correct: isRight, pickedIndex: i, timedOut: false }), 900);
   }
 
@@ -99,7 +103,8 @@ export function QuestionScreen({
   }, [index, total]);
 
   return (
-    <div className="app surface-dark">
+    <div className="app surface-dark fade-in">
+      {burst && <Confetti seed={index + 7} full />}
       <div className="question-screen">
         <div className="q-topbar">
           <button className="q-back" onClick={onBack} type="button" aria-label="Retounen">

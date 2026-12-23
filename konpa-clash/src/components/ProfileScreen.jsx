@@ -5,6 +5,7 @@
 import { useStats } from '../hooks/useStats.js';
 import { levelFromXp, BADGE_META } from '../data/levels.js';
 import { SponsorBand } from './SponsorBand.jsx';
+import { BadgeIcon } from './BadgeIcon.jsx';
 
 export function ProfileScreen({ user, isGuest, onSignIn, onSignOut, refreshKey }) {
   const { stats, profile, badges, loading } = useStats({ user, isGuest, refreshKey });
@@ -14,7 +15,7 @@ export function ProfileScreen({ user, isGuest, onSignIn, onSignOut, refreshKey }
     : 0;
 
   return (
-    <div className="app surface-light with-tabbar">
+    <div className="app surface-light with-tabbar fade-in">
       <div className="profile">
         <div className="profile-card">
           <div className="profile-top">
@@ -81,7 +82,7 @@ export function ProfileScreen({ user, isGuest, onSignIn, onSignOut, refreshKey }
             const meta = BADGE_META[k];
             return (
               <div key={k} className={`badge${has ? ' earned' : ''}`}>
-                <span className="badge-emoji">{meta.emoji}</span>
+                <BadgeIcon kind={k} />
                 <span className="badge-label">{meta.label}</span>
               </div>
             );

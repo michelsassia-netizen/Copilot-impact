@@ -1,7 +1,4 @@
-// Circular 15s countdown with an animated equalizer bar row beneath.
-// The parent controls the seconds; this component just renders and calls
-// onExpire once when seconds reaches 0. Ticking is done by the parent so
-// power-ups (Tan siplemantè +15s) can extend it cleanly.
+// Circular 15s countdown. Pulses red when ≤ 5 seconds left.
 
 const R = 28;
 const C = 2 * Math.PI * R;
@@ -9,10 +6,11 @@ const C = 2 * Math.PI * R;
 export function Timer({ seconds, total = 15 }) {
   const clamped = Math.max(0, Math.min(seconds, total));
   const dashOffset = C * (1 - clamped / total);
+  const low = clamped <= 5 && clamped > 0;
 
   return (
     <div className="timer-wrap">
-      <div className="timer" role="timer" aria-live="polite">
+      <div className={`timer${low ? ' low' : ''}`} role="timer" aria-live="polite">
         <svg viewBox="0 0 66 66">
           <circle className="track" cx="33" cy="33" r={R} fill="none" strokeWidth="5" />
           <circle

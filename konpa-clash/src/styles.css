@@ -1484,8 +1484,304 @@ a:focus-visible {
   color: var(--navy);
 }
 
+/* ======================
+ * POLISH LAYER (visual refinements)
+ * ====================== */
+
+/* Page fade-in on mount */
+.fade-in {
+  animation: fade-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Button depth + press feedback */
+.cta {
+  position: relative;
+  overflow: hidden;
+}
+.cta-primary {
+  box-shadow:
+    0 2px 0 var(--gold-deep),
+    0 6px 14px rgba(15, 27, 61, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.08s ease, box-shadow 0.18s ease, filter 0.15s ease;
+}
+.cta-primary:hover {
+  filter: brightness(1.04);
+  box-shadow:
+    0 2px 0 var(--gold-deep),
+    0 10px 22px rgba(232, 183, 74, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.cta-primary:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 var(--gold-deep),
+    0 2px 6px rgba(15, 27, 61, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.cta-arrow,
+.cta-book {
+  display: inline-block;
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+}
+.cta-primary:hover .cta-arrow { transform: translateX(3px); }
+
+/* Album-cover frame for the couple art */
+.album-frame {
+  position: relative;
+  margin: 14px auto 10px;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 420px;
+  border-radius: var(--radius);
+  padding: 12px;
+  background:
+    linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 60%, var(--navy) 100%);
+  box-shadow:
+    0 14px 36px rgba(15, 27, 61, 0.32),
+    inset 0 0 0 1px var(--gold-deep),
+    inset 0 0 0 4px rgba(232, 183, 74, 0.15),
+    inset 0 0 0 5px var(--gold-deep);
+}
+.album-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius) - 10px);
+  overflow: hidden;
+  background: #0a1024;
+}
+.album-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.08) contrast(1.02);
+}
+.album-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background:
+    repeating-linear-gradient(45deg, rgba(232, 183, 74, 0.04) 0 10px, transparent 10px 20px),
+    #0a1024;
+}
+.album-pl-icon { font-size: 54px; opacity: 0.6; }
+.album-pl-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--gold);
+  letter-spacing: -0.3px;
+}
+.album-pl-sub {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cream-text);
+  opacity: 0.6;
+}
+.album-corner {
+  position: absolute;
+  color: var(--gold);
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.9;
+  z-index: 2;
+  text-shadow: 0 0 6px rgba(232, 183, 74, 0.4);
+}
+.album-corner.tl { top: 2px; left: 6px; }
+.album-corner.tr { top: 2px; right: 6px; }
+.album-corner.bl { bottom: 2px; left: 6px; }
+.album-corner.br { bottom: 2px; right: 6px; }
+
+/* Wordmark polish — bigger, slight gold glow on KONPA */
+.wordmark-konpa {
+  text-shadow: 0 2px 0 rgba(15, 27, 61, 0.06), 0 0 24px rgba(15, 27, 61, 0.1);
+}
+.wordmark-clash {
+  text-shadow: 0 2px 10px rgba(176, 32, 47, 0.2);
+}
+.wordmark-clash-dash {
+  background: linear-gradient(90deg, transparent, var(--gold) 35%, var(--gold-deep) 65%, transparent);
+  height: 2.5px;
+  width: 36px;
+}
+.wordmark-tagline {
+  color: var(--navy);
+  opacity: 0.75;
+}
+
+/* Timer — pulse when low */
+.timer.low .prog { stroke: var(--red-brt); }
+.timer.low .timer-num { color: var(--red-brt); }
+.timer.low {
+  animation: timer-pulse 0.55s ease-in-out infinite;
+}
+@keyframes timer-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+/* Answer tap pulse on right/wrong */
+.answer.right { animation: pop-in 0.35s ease-out both; }
+.answer.wrong { animation: shake 0.35s ease-out both; }
+@keyframes pop-in {
+  0% { transform: scale(0.96); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Confetti burst — dropping colored pieces */
+.confetti-burst {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 60vh;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+.confetti-burst.full {
+  position: fixed;
+  height: 100vh;
+  z-index: 50;
+}
+.confetti-burst .cp {
+  position: absolute;
+  top: -20px;
+  border-radius: 1px;
+  opacity: 0.95;
+  animation-name: cp-fall;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  animation-fill-mode: forwards;
+}
+.confetti-burst .cp-tri { border-radius: 2px; transform-origin: center; }
+@keyframes cp-fall {
+  0% {
+    transform: translate(0, -20px) rotate(0);
+    opacity: 1;
+  }
+  85% { opacity: 1; }
+  100% {
+    transform: translate(var(--dx), 70vh) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* XP bar shimmer */
+.xp-bar-fill {
+  position: relative;
+  overflow: hidden;
+}
+.xp-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+/* Badge SVG icons */
+.badge-svg {
+  width: 32px;
+  height: 32px;
+  color: var(--muted-cream);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.badge.earned .badge-svg {
+  color: var(--gold-deep);
+  transform: scale(1.05);
+}
+.badge.earned {
+  animation: badge-glow-in 0.6s ease-out both;
+}
+@keyframes badge-glow-in {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Richer card shadow */
+.card,
+.profile-card,
+.couple-placeholder {
+  box-shadow:
+    0 2px 6px rgba(15, 27, 61, 0.05),
+    0 10px 30px rgba(15, 27, 61, 0.08);
+}
+
+/* Softer background texture on cream */
+.app.surface-light::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(232, 183, 74, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 85%, rgba(176, 32, 47, 0.04), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Richer answer hover on dark surface */
+.answer {
+  transition: all 0.18s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* Coin pill mint shine */
+.coin-pill {
+  position: relative;
+  overflow: hidden;
+}
+.coin-pill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: mint-shine 4s ease-in-out infinite;
+}
+@keyframes mint-shine {
+  0% { left: -30%; }
+  40%, 100% { left: 130%; }
+}
+
+/* Reward coin pop */
+.reward-coin {
+  animation: coin-pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes coin-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  * { animation: none !important; transition: none !important; }
 }
 
 @media (max-width: 360px) {

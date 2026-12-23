@@ -16,6 +16,7 @@ import { LoginScreen } from './components/LoginScreen.jsx';
 import { ProfileScreen } from './components/ProfileScreen.jsx';
 import { ComingSoonScreen } from './components/ComingSoonScreen.jsx';
 import { TabBar } from './components/TabBar.jsx';
+import { HERO_ARTIST_DATA_URI } from './assets/heroArtist.js';
 
 const MATCH_LEN = 10;
 const CORRECT_PWEN = 100;
@@ -205,6 +206,7 @@ export default function App() {
         isGuest={isGuest}
         onSignIn={goToLogin}
         onSignOut={handleSignOut}
+        heroSrc={HERO_ARTIST_DATA_URI}
       />
     );
   } else if (tab === 'lide') {
