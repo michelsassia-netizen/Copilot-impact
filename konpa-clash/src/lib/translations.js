@@ -17,7 +17,7 @@ export const TRANSLATIONS = {
 
     // Home
     'home.play': 'Jwe kounye a',
-    'home.play_all': 'Jwe Tout (202)',
+    'home.play_all': 'Jwe Tout',
     'home.learn': 'Aprann plis',
     'home.menu': 'Meni',
     'home.flag_label': 'Ayiti',
@@ -51,6 +51,7 @@ export const TRANSLATIONS = {
 
     // Question
     'q.kesyon_x_y': 'Kesyon {x} / {y}',
+    'q.kesyon_x': 'Kesyon {x}',
     'q.back_label': 'Retounen',
     'q.power_5050': '50-50',
     'q.power_skip': 'Sote kesyon',
@@ -185,7 +186,7 @@ export const TRANSLATIONS = {
     'nav.profil': 'Profil',
 
     'home.play': 'Jouer maintenant',
-    'home.play_all': 'Tout jouer (202)',
+    'home.play_all': 'Tout jouer',
     'home.learn': 'En savoir plus',
     'home.menu': 'Menu',
     'home.flag_label': 'Haïti',
@@ -216,6 +217,7 @@ export const TRANSLATIONS = {
     'login.error_generic': 'Une erreur est survenue. Réessaie.',
 
     'q.kesyon_x_y': 'Question {x} / {y}',
+    'q.kesyon_x': 'Question {x}',
     'q.back_label': 'Retour',
     'q.power_5050': '50-50',
     'q.power_skip': 'Passer',
@@ -338,7 +340,7 @@ export const TRANSLATIONS = {
     'nav.profil': 'Profile',
 
     'home.play': 'Play now',
-    'home.play_all': 'Play All (202)',
+    'home.play_all': 'Play All',
     'home.learn': 'Learn more',
     'home.menu': 'Menu',
     'home.flag_label': 'Haiti',
@@ -369,6 +371,7 @@ export const TRANSLATIONS = {
     'login.error_generic': 'An error occurred. Please try again.',
 
     'q.kesyon_x_y': 'Question {x} / {y}',
+    'q.kesyon_x': 'Question {x}',
     'q.back_label': 'Back',
     'q.power_5050': '50-50',
     'q.power_skip': 'Skip',

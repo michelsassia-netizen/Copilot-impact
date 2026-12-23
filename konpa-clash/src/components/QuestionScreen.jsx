@@ -107,15 +107,17 @@ export function QuestionScreen({
           <button className="q-back" onClick={onBack} type="button" aria-label={t('q.back_label')}>
             ‹
           </button>
-          <div className="q-index">{t('q.kesyon_x_y', { x: index + 1, y: total })}</div>
+          <div className="q-index">{t('q.kesyon_x', { x: index + 1 })}</div>
           <div className="coin-pill" aria-label={`${coins} ${t('reward.pwen')}`}>
             {coins.toLocaleString()}
           </div>
         </div>
 
-        <div className="segmented" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
-          {segments.map((s, i) => <span key={i} className={`seg ${s}`} />)}
-        </div>
+        {total <= 20 && (
+          <div className="segmented" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
+            {segments.map((s, i) => <span key={i} className={`seg ${s}`} />)}
+          </div>
+        )}
 
         <div className="q-category">
           <span className={`card-type-badge card-${question.cardType}`}>
