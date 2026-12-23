@@ -24,6 +24,41 @@ export function categoryLabel(key, lang) {
   return CATEGORY_LABELS[key]?.[lang] || CATEGORY_LABELS[key]?.kw || key;
 }
 
+// Four "card types" — the deck archetypes from the physical game, mapped
+// onto the digital question pool so both versions share one source of
+// truth. Each question auto-derives its card type from its category key:
+//   - fondate, difisil, etimoloji → LEGEND (hardest / historic moments)
+//   - everything else → KNOWLEDGE (standard trivia)
+// NAME_THAT_SONG and CLASH stay reserved for future game modes that need
+// audio or a live opponent — they're surfaced in the UI as the 4-card
+// badge set, but no regular questions live under them yet.
+export const CARD_TYPES = {
+  knowledge:       { emoji: '🃏', labelKw: 'Konesans',     labelFr: 'Connaissance',     labelEn: 'Knowledge' },
+  name_that_song:  { emoji: '🎵', labelKw: 'Non Chante a', labelFr: 'Nomme la Chanson', labelEn: 'Name That Song' },
+  clash:           { emoji: '⚔️', labelKw: 'Clash',        labelFr: 'Clash',            labelEn: 'Clash' },
+  legend:          { emoji: '👑', labelKw: 'Lejand',       labelFr: 'Légende',          labelEn: 'Legend' },
+};
+
+const LEGEND_CATEGORIES = new Set(['fondate', 'difisil', 'etimoloji']);
+
+function deriveCardType(q) {
+  if (q.cardType) return q.cardType;
+  if (LEGEND_CATEGORIES.has(q.category)) return 'legend';
+  // Specific curated Legend moments — historic rivalries, founding dates,
+  // presidential facts, Grammy nominations.
+  if (['q10', 'q50', 'q88', 'q99', 'q107'].includes(q.id)) return 'legend';
+  return 'knowledge';
+}
+
+export function cardTypeLabel(type, lang) {
+  const t = CARD_TYPES[type] || CARD_TYPES.knowledge;
+  return lang === 'fr' ? t.labelFr : lang === 'en' ? t.labelEn : t.labelKw;
+}
+
+export function cardTypeEmoji(type) {
+  return (CARD_TYPES[type] || CARD_TYPES.knowledge).emoji;
+}
+
 // Short helper so the data below stays readable.
 const T = (kw, fr, en) => ({ kw, fr, en });
 
@@ -1639,11 +1674,12 @@ export function localizeQuestion(q, lang) {
   return {
     id: q.id,
     category: categoryLabel(q.category, lang),
+    cardType: deriveCardType(q),
     question: q.question[lang] || q.question.kw,
     hint: q.hint[lang] || q.hint.kw,
     options: q.options,
     correctIndex: q.correctIndex,
-    verified: q.verified !== false, // default true unless explicitly false
+    verified: q.verified !== false,
   };
 }
 

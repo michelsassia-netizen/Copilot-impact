@@ -5,7 +5,8 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { PowerUps } from './PowerUps.jsx';
 import { Timer } from './Timer.jsx';
 import { Confetti } from './Confetti.jsx';
-import { useT } from '../lib/i18n.jsx';
+import { useT, useLang } from '../lib/i18n.jsx';
+import { cardTypeLabel, cardTypeEmoji } from '../data/questions.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const QUESTION_TIME = 15;
@@ -19,6 +20,7 @@ export function QuestionScreen({
   onBack,
 }) {
   const t = useT();
+  const { lang } = useLang();
   const [selected, setSelected] = useState(null);
   const [locked, setLocked] = useState(false);
   const [seconds, setSeconds] = useState(QUESTION_TIME);
@@ -116,7 +118,10 @@ export function QuestionScreen({
         </div>
 
         <div className="q-category">
-          🎵 {question.category}
+          <span className={`card-type-badge card-${question.cardType}`}>
+            {cardTypeEmoji(question.cardType)} {cardTypeLabel(question.cardType, lang)}
+          </span>
+          <span className="q-category-text">🎵 {question.category}</span>
           {!question.verified && (
             <span className="q-unverified-badge" title={t('q.to_verify_full')}>
               {t('q.to_verify')}

@@ -2350,3 +2350,47 @@ a:focus-visible {
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
+
+/* Card type badge (Knowledge / Legend / etc.) */
+.q-category {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.card-type-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.card-knowledge {
+  background: rgba(201, 163, 98, 0.15);
+  color: var(--gold-hi);
+  border-color: rgba(201, 163, 98, 0.5);
+}
+.card-legend {
+  background: linear-gradient(180deg, rgba(201, 163, 98, 0.35), rgba(160, 124, 59, 0.3));
+  color: #fff8e6;
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(201, 163, 98, 0.35);
+}
+.card-name_that_song {
+  background: rgba(14, 27, 66, 0.4);
+  color: #c6d4ff;
+  border-color: #3b4f88;
+}
+.card-clash {
+  background: rgba(125, 32, 48, 0.3);
+  color: #ffc5cc;
+  border-color: var(--red-brt);
+}
+.q-category-text {
+  color: var(--muted);
+  font-size: 11px;
+}
