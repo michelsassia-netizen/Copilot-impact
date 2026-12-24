@@ -1724,6 +1724,66 @@ export function resetSeenQuestions() {
   } catch { /* ignore */ }
 }
 
+// localStorage key for the "flagged" question IDs — players tap a 🚩
+// button on the reward screen when a question looks wrong. Sassia can
+// review the list in the Profile screen (or via the browser console) and
+// have us fix / verify / remove flagged ones in bulk.
+const FLAG_KEY = 'konpa_clash_flagged_qs';
+
+function loadFlaggedMap() {
+  try {
+    if (typeof window === 'undefined') return {};
+    const raw = localStorage.getItem(FLAG_KEY);
+    if (!raw) return {};
+    return JSON.parse(raw) || {};
+  } catch { return {}; }
+}
+
+function saveFlaggedMap(map) {
+  try {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem(FLAG_KEY, JSON.stringify(map));
+  } catch { /* ignore */ }
+}
+
+export function flagQuestion(sourceId, note = '') {
+  if (!sourceId) return;
+  const map = loadFlaggedMap();
+  map[sourceId] = { at: new Date().toISOString(), note: String(note).slice(0, 200) };
+  saveFlaggedMap(map);
+}
+
+export function unflagQuestion(sourceId) {
+  const map = loadFlaggedMap();
+  delete map[sourceId];
+  saveFlaggedMap(map);
+}
+
+export function isQuestionFlagged(sourceId) {
+  if (!sourceId) return false;
+  const map = loadFlaggedMap();
+  return !!map[sourceId];
+}
+
+export function getFlaggedQuestions() {
+  return loadFlaggedMap();
+}
+
+export function clearFlaggedQuestions() {
+  try {
+    if (typeof window !== 'undefined') localStorage.removeItem(FLAG_KEY);
+  } catch { /* ignore */ }
+}
+
+// Expose on window.konpa for easy inspection from the browser console —
+// Sassia can paste `JSON.stringify(konpa.flagged())` in DevTools and send
+// the list back to me.
+if (typeof window !== 'undefined') {
+  window.konpa = window.konpa || {};
+  window.konpa.flagged = getFlaggedQuestions;
+  window.konpa.clearFlags = clearFlaggedQuestions;
+}
+
 // Build a match of `count` questions already localized to the current
 // language. Prefers UNSEEN questions so consecutive matches don't repeat
 // facts the player just answered. Once the whole pool has been seen, the

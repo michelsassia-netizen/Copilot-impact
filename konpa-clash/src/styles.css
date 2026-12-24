@@ -2431,3 +2431,31 @@ a:focus-visible {
 .cta-play-all:focus-visible {
   background: rgba(125, 32, 48, 0.08);
 }
+
+/* Reward screen: 🚩 flag button */
+.reward-flag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px auto 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid rgba(15, 27, 61, 0.25);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+}
+.reward-flag-btn:hover { opacity: 1; background: rgba(15, 27, 61, 0.05); }
+.reward-flag-btn.flagged {
+  background: rgba(125, 32, 48, 0.12);
+  border-color: var(--red);
+  color: var(--red);
+  opacity: 1;
+}

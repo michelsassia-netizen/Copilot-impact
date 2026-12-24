@@ -1,8 +1,10 @@
 // Screen C — Reward (light cream). Trilingual chrome.
 
+import { useState } from 'react';
 import { Confetti } from './Confetti.jsx';
 import { SponsorBand } from './SponsorBand.jsx';
 import { useT } from '../lib/i18n.jsx';
+import { flagQuestion, unflagQuestion, isQuestionFlagged } from '../data/questions.js';
 
 export function RewardScreen({
   correct, timedOut, skipped,
@@ -11,7 +13,14 @@ export function RewardScreen({
   onContinue, isLast,
 }) {
   const t = useT();
+  const sourceId = question._sourceId || String(question.id || '').split('-')[0];
+  const [flagged, setFlagged] = useState(() => isQuestionFlagged(sourceId));
   const showConfetti = correct;
+
+  const toggleFlag = () => {
+    if (flagged) { unflagQuestion(sourceId); setFlagged(false); }
+    else { flagQuestion(sourceId, question.question); setFlagged(true); }
+  };
 
   let title, sub;
   if (correct) { title = t('reward.bravo'); sub = t('reward.correct_sub'); }
@@ -51,6 +60,15 @@ export function RewardScreen({
             <div className="reward-stat-val">{totalPwen}</div>
           </div>
         </div>
+
+        <button
+          type="button"
+          className={`reward-flag-btn${flagged ? ' flagged' : ''}`}
+          onClick={toggleFlag}
+          aria-pressed={flagged}
+        >
+          {flagged ? `✓ ${t('reward.flag_marked')}` : `🚩 ${t('reward.flag_issue')}`}
+        </button>
 
         <button className="cta cta-primary reward-cta" onClick={onContinue} type="button">
           {isLast ? t('reward.see_result') : t('reward.kontinye')}
